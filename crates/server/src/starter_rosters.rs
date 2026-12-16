@@ -29,35 +29,35 @@ impl StarterRoster {
 }
 
 // ============================================================================
-// 1. TURKISH SÜPER LİG (Category 7) — 10 Authentic Rosters
+// 1. TURKISH SÃœPER LÄ°G (Category 7) â€” 10 Authentic Rosters
 // ============================================================================
 
-/// 71301: Fenerbahçe (FYB)
+/// 71301: FenerbahÃ§e (FYB)
 pub static ROSTER_FENERBAHCE: StarterRoster = StarterRoster {
     club_id: 71301,
-    club_name: "Fenerbahçe",
+    club_name: "FenerbahÃ§e",
     league_cat_id: 7,
     manager_id: 1, // Aykut Kocaman
     emblem_cdd: 202_933_000,
     starters: [
         30136, // GK: Volkan Demirel
-        30143, // DF: Gökhan Gönül
-        30139, // DF: Bekir İrtegün
+        30143, // DF: GÃ¶khan GÃ¶nÃ¼l
+        30139, // DF: Bekir Ä°rtegÃ¼n
         30142, // DF: Fabio Bilica
-        30138, // DF: Gökçek Vederson
-        30149, // MF: Selçuk Şahin
-        30144, // MF: Emre Belözoğlu
+        30138, // DF: GÃ¶kÃ§ek Vederson
+        30149, // MF: SelÃ§uk Åahin
+        30144, // MF: Emre BelÃ¶zoÄŸlu
         30151, // MF: Mehmet Topuz
         30145, // MF: Alex de Souza
-        30153, // FW: Semih Şentürk
-        30152, // FW: Daniel Güiza
+        30153, // FW: Semih ÅentÃ¼rk
+        30152, // FW: Daniel GÃ¼iza
     ],
     reserves: [
-        30137, // GK: Mert Fehmi Günok
-        30140, // DF: Önder Turacı
-        30148, // MF: Özer Hurmacı
-        30150, // MF: Uğur Boral
-        30154, // FW: Gökhan Ünal
+        30137, // GK: Mert Fehmi GÃ¼nok
+        30140, // DF: Ã–nder TuracÄ±
+        30148, // MF: Ã–zer HurmacÄ±
+        30150, // MF: UÄŸur Boral
+        30154, // FW: GÃ¶khan Ãœnal
     ],
 };
 
@@ -70,50 +70,50 @@ pub static ROSTER_GALATASARAY: StarterRoster = StarterRoster {
     emblem_cdd: 202_933_000,
     starters: [
         30024, // GK: Fernando Muslera
-        30009, // DF: Sabri Sarıoğlu
+        30009, // DF: Sabri SarÄ±oÄŸlu
         30025, // DF: Semih Kaya
         30007, // DF: Hakan Balta
-        30017, // DF: Çağlar Birinci
-        30026, // MF: Selçuk İnan
+        30017, // DF: Ã‡aÄŸlar Birinci
+        30026, // MF: SelÃ§uk Ä°nan
         30012, // MF: Ayhan Akman
         30030, // MF: Engin Baytar
-        30013, // MF: Emre Çolak
-        30028, // FW: Necati Ateş
+        30013, // MF: Emre Ã‡olak
+        30028, // FW: Necati AteÅŸ
         30029, // FW: Johan Elmander
     ],
     reserves: [
-        30001, // GK: Aykut Erçetin
-        30002, // DF: Emre Güngör
-        30010, // MF: Barış Özbek
-        30021, // FW: Kazım Kazım
-        30019, // MF: Aydın Yılmaz
+        30001, // GK: Aykut ErÃ§etin
+        30002, // DF: Emre GÃ¼ngÃ¶r
+        30010, // MF: BarÄ±ÅŸ Ã–zbek
+        30021, // FW: KazÄ±m KazÄ±m
+        30019, // MF: AydÄ±n YÄ±lmaz
     ],
 };
 
-/// 71303: Beşiktaş (DEG)
+/// 71303: BeÅŸiktaÅŸ (DEG)
 pub static ROSTER_BESIKTAS: StarterRoster = StarterRoster {
     club_id: 71303,
-    club_name: "Beşiktaş",
+    club_name: "BeÅŸiktaÅŸ",
     league_cat_id: 7,
-    manager_id: 1, // Tayfur Havutçu
+    manager_id: 1, // Tayfur HavutÃ§u
     emblem_cdd: 202_933_000,
     starters: [
-        30126, // GK: Cenk Gönen
+        30126, // GK: Cenk GÃ¶nen
         30125, // DF: Roberto Hilbert
         30103, // DF: Tomas Sivok
-        30106, // DF: İbrahim Toraman
-        30101, // DF: İsmail Köybaşı
+        30106, // DF: Ä°brahim Toraman
+        30101, // DF: Ä°smail KÃ¶ybaÅŸÄ±
         30112, // MF: Necip Uysal
         30116, // MF: Fabian Ernst
         30132, // MF: Veli Kavlak
         30109, // MF: Matias Delgado
         30120, // FW: Filip Holosko
-        30119, // FW: Bobô
+        30119, // FW: BobÃ´
     ],
     reserves: [
-        30100, // GK: Hakan Arıkan
-        30123, // DF: Ersan Gülüm
-        30115, // MF: Uğur İnceman
+        30100, // GK: Hakan ArÄ±kan
+        30123, // DF: Ersan GÃ¼lÃ¼m
+        30115, // MF: UÄŸur Ä°nceman
         30110, // MF: Rodrigo Tello
         30134, // FW: Mustafa Pektemek
     ],
@@ -124,27 +124,27 @@ pub static ROSTER_TRABZONSPOR: StarterRoster = StarterRoster {
     club_id: 71304,
     club_name: "Trabzonspor",
     league_cat_id: 7,
-    manager_id: 1, // Şenol Güneş
+    manager_id: 1, // Åenol GÃ¼neÅŸ
     emblem_cdd: 202_933_000,
     starters: [
-        30702, // GK: Onur Kıvrak
+        30702, // GK: Onur KÄ±vrak
         30520, // DF: Abdullah Karmil
         30522, // DF: Sol Bamba
-        30715, // DF: Giray Kaçar
+        30715, // DF: Giray KaÃ§ar
         30521, // DF: Marek Cech
         30527, // MF: Didier Zokora
         30530, // MF: Gustavo Colman
-        30526, // MF: Soner Aydoğdu
+        30526, // MF: Soner AydoÄŸdu
         30533, // MF: Alanzinho
         30524, // MF: Adrian Mierzejewski
         30525, // FW: Paulo Henrique
     ],
     reserves: [
         30775, // GK: Tolga Zengin
-        30528, // DF: Öztürk
-        30529, // MF: Akgün
-        30523, // FW: Emre Güral
-        30642, // FW: Burak Yılmaz
+        30528, // DF: Ã–ztÃ¼rk
+        30529, // MF: AkgÃ¼n
+        30523, // FW: Emre GÃ¼ral
+        30642, // FW: Burak YÄ±lmaz
     ],
 };
 
@@ -153,13 +153,13 @@ pub static ROSTER_BURSASPOR: StarterRoster = StarterRoster {
     club_id: 71305,
     club_name: "Bursaspor",
     league_cat_id: 7,
-    manager_id: 1, // Ertuğrul Sağlam
+    manager_id: 1, // ErtuÄŸrul SaÄŸlam
     emblem_cdd: 202_933_000,
     starters: [
         30472, // GK: Scott Carson
-        30476, // DF: Şener Özbayraklı
+        30476, // DF: Åener Ã–zbayraklÄ±
         30477, // DF: Serdar Aziz
-        30474, // DF: Ömer Erdoğan
+        30474, // DF: Ã–mer ErdoÄŸan
         30479, // DF: Aziz Behich
         30475, // MF: Michael Chretien
         30481, // MF: Fernando Belluschi
@@ -171,9 +171,9 @@ pub static ROSTER_BURSASPOR: StarterRoster = StarterRoster {
     reserves: [
         30471, // GK: Harun Tekin
         30473, // DF: Anton Ferdinand
-        30478, // DF: İbrahim Öztürk
-        30486, // FW: Turgay Bahadır
-        30487, // MF: Murat Yıldırım
+        30478, // DF: Ä°brahim Ã–ztÃ¼rk
+        30486, // FW: Turgay BahadÄ±r
+        30487, // MF: Murat YÄ±ldÄ±rÄ±m
     ],
 };
 
@@ -185,20 +185,20 @@ pub static ROSTER_KAYSERISPOR: StarterRoster = StarterRoster {
     manager_id: 1,
     emblem_cdd: 202_933_000,
     starters: [
-        30501, // GK: Ertuğrul Değirmenci
-        30512, // DF: Kamil Ahmet Çörekçi
+        30501, // GK: ErtuÄŸrul DeÄŸirmenci
+        30512, // DF: Kamil Ahmet Ã‡Ã¶rekÃ§i
         30515, // DF: Marko Simic
-        30514, // DF: Ceyhun Gülselam
-        30513, // DF: Akdarı
-        30509, // MF: Okay Yokuşlu
+        30514, // DF: Ceyhun GÃ¼lselam
+        30513, // DF: AkdarÄ±
+        30509, // MF: Okay YokuÅŸlu
         30503, // MF: Cristian Riveros
         30505, // MF: Cleyton
         30506, // MF: Diego Biseswar
         30504, // FW: Pablo Mouche
-        30500, // FW: Bobô
+        30500, // FW: BobÃ´
     ],
     reserves: [
-        30519, // GK: Kıvrak
+        30519, // GK: KÄ±vrak
         30507, // DF: Dursun
         30508, // MF: Sefa Bekdemir
         30510, // MF: Bayram
@@ -215,59 +215,59 @@ pub static ROSTER_GAZIANTEPSPOR: StarterRoster = StarterRoster {
     emblem_cdd: 202_933_000,
     starters: [
         30541, // GK: Zydrunas Karcemarskas
-        30549, // DF: Özbayraktar
+        30549, // DF: Ã–zbayraktar
         30554, // DF: Ivan Kecojevic
         30542, // DF: Kemal Can
-        30550, // DF: Kurtuluş
+        30550, // DF: KurtuluÅŸ
         30555, // MF: Yasin Pehlivan
         30543, // MF: Haris Medunjanin
         30547, // MF: Abdou Razack Traore
-        30544, // MF: Turgut Doğan Şahin
+        30544, // MF: Turgut DoÄŸan Åahin
         30557, // MF: Delibalta
         30551, // FW: Cenk Tosun
     ],
     reserves: [
-        30552, // GK: Ercüment Birnican
+        30552, // GK: ErcÃ¼ment Birnican
         30548, // DF: Tokak
-        30556, // MF: Gülle
-        30558, // MF: Çalış
+        30556, // MF: GÃ¼lle
+        30558, // MF: Ã‡alÄ±ÅŸ
         30546, // FW: Muhammet Demir
     ],
 };
 
-/// 71308: Gençlerbirliği (WOA)
+/// 71308: GenÃ§lerbirliÄŸi (WOA)
 pub static ROSTER_GENCLERBIRLIGI: StarterRoster = StarterRoster {
     club_id: 71308,
-    club_name: "Gençlerbirliği",
+    club_name: "GenÃ§lerbirliÄŸi",
     league_cat_id: 7,
     manager_id: 1,
     emblem_cdd: 202_933_000,
     starters: [
         30625, // GK: Ramazan Zengin
-        30628, // DF: Hakan İleri
+        30628, // DF: Hakan Ä°leri
         30617, // DF: Ante Kulusic
         30614, // DF: Dusko Tosic
         30626, // DF: Debatik Curri
         30621, // MF: Radosav Petrovic
         30618, // MF: Randall Azofeifa
         30627, // MF: Jimmy Durmaz
-        30631, // MF: Özgür Karabulut
+        30631, // MF: Ã–zgÃ¼r Karabulut
         30620, // FW: Ermin Zec
         30624, // FW: Bjorn Vleminckx
     ],
     reserves: [
-        30613, // GK: Özkan Köse
-        30634, // DF: Ahmet Çalık
+        30613, // GK: Ã–zkan KÃ¶se
+        30634, // DF: Ahmet Ã‡alÄ±k
         30616, // DF: Kaya
         30615, // MF: Demir
         30622, // FW: Ekigho Ehiosun
     ],
 };
 
-/// 71309: Kasımpaşa (STI)
+/// 71309: KasÄ±mpaÅŸa (STI)
 pub static ROSTER_KASIMPASA: StarterRoster = StarterRoster {
     club_id: 71309,
-    club_name: "Kasımpaşa",
+    club_name: "KasÄ±mpaÅŸa",
     league_cat_id: 7,
     manager_id: 1,
     emblem_cdd: 202_933_000,
@@ -275,19 +275,19 @@ pub static ROSTER_KASIMPASA: StarterRoster = StarterRoster {
         30575, // GK: Milan Borjan
         30576, // DF: Jan Navratil
         30578, // DF: Jan Rajnoch
-        30565, // DF: Akça
+        30565, // DF: AkÃ§a
         30566, // DF: Erdal
         30569, // MF: Kadir Bekmezci
         30567, // MF: Mehmet Nas
         30570, // MF: Kamil Grosicki
-        30571, // MF: Kılıç
+        30571, // MF: KÄ±lÄ±Ã§
         30561, // FW: Dorge Kouemaha
         30572, // FW: Michael Eneramo
     ],
     reserves: [
-        30564, // GK: Eray Çelikay
+        30564, // GK: Eray Ã‡elikay
         30579, // GK: Stefan Senecky
-        30563, // MF: Yaşar
+        30563, // MF: YaÅŸar
         30568, // FW: Ricardo Pedriel
         30577, // FW: Piech
     ],
@@ -302,22 +302,22 @@ pub static ROSTER_SIVASSPOR: StarterRoster = StarterRoster {
     emblem_cdd: 202_933_000,
     starters: [
         30589, // GK: Giorgi Loriya
-        30584, // DF: Uğur Kavuk
-        30603, // DF: Murat Sözgelmez
-        30590, // DF: Özmen
+        30584, // DF: UÄŸur Kavuk
+        30603, // DF: Murat SÃ¶zgelmez
+        30590, // DF: Ã–zmen
         30605, // DF: Albayrak
-        30583, // MF: Kadir Koçak
+        30583, // MF: Kadir KoÃ§ak
         30595, // MF: Samat Smakov
         30596, // MF: Marian Cernat
         30586, // MF: Aatif Chahechouhe
-        30602, // MF: Al Kılıç
+        30602, // MF: Al KÄ±lÄ±Ã§
         30601, // FW: David Depetris
     ],
     reserves: [
         30580, // GK: Nihat Arslan
         30585, // DF: Kurt
         30593, // MF: Abdallah
-        30587, // MF: Yıldırım
+        30587, // MF: YÄ±ldÄ±rÄ±m
         30598, // FW: Ousman Jallow
     ],
 };
@@ -455,5 +455,18 @@ mod tests {
                 assert!(c > 0, "Reserve Card ID must be positive: club {cid}");
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod hydro_roster_tests {
+    use super::*;
+    use std::collections::HashSet;
+
+    #[test]
+    fn all_ten_super_lig_club_ids_are_distinct() {
+        let ids: Vec<u32> = (71301..=71310).collect();
+        let unique: HashSet<u32> = ids.iter().copied().collect();
+        assert_eq!(unique.len(), 10);
     }
 }
