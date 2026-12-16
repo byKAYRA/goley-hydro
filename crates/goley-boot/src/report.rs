@@ -42,6 +42,7 @@ pub struct WaitSummary {
 }
 
 #[derive(Debug, Clone, Eq, PartialEq)]
+/// Aggregated process termination call summary.
 pub struct TerminationSummary {
     
     pub api: String,
@@ -54,6 +55,7 @@ pub struct TerminationSummary {
 }
 
 #[derive(Debug, Clone, Eq, PartialEq)]
+/// Complete startup capture report.
 pub struct CaptureReport {
     
     pub parsed_records: usize,
@@ -100,7 +102,7 @@ impl CaptureReport {
             ));
         }
         if self.summaries.is_empty() {
-            output.push_str("| no | — | — | — | 0 | no observations |\n");
+            output.push_str("| no | â€” | â€” | â€” | 0 | no observations |\n");
         }
         output.push_str("\n## Termination observations\n\n");
         output.push_str("| API | Status | Caller | Count |\n");
@@ -115,7 +117,7 @@ impl CaptureReport {
             ));
         }
         if self.termination_summaries.is_empty() {
-            output.push_str("| — | — | — | 0 |\n");
+            output.push_str("| â€” | â€” | â€” | 0 |\n");
         }
         output
     }
