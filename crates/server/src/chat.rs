@@ -4,7 +4,7 @@
 //! and slash command parsing (/ready, /start, /leave, /help, etc.).
 //!
 //! Ground truth references:
-//! - `GOLEY_PROTOKOL_VE_OYUN_AKISI_SPESIFIKASYONU.md` (§4.5, §5.1)
+//! - `GOLEY_PROTOKOL_VE_OYUN_AKISI_SPESIFIKASYONU.md` (Â§4.5, Â§5.1)
 //! - Measured IDA client handlers:
 //!   - `sub_A8D7A0` (3, 16): Chat invitation / notice text resolution (10049, 10050, 10034, 10078)
 //!   - `sub_A8D580` (3, 26): Multi-pane refresh (`GameRoomChat`, `Lobby`, `PlayChat`, `Messenger`)
@@ -304,5 +304,26 @@ mod tests {
         assert_eq!(hist.len(), 5);
         assert_eq!(hist.first().unwrap().content, "Msg 2");
         assert_eq!(hist.last().unwrap().content, "Msg 6");
+    }
+}
+
+#[cfg(test)]
+mod hydro_chat_tests {
+    use super::*;
+
+    #[test]
+    fn chat_manager_respects_lobby_history_limit() {
+        let mut mgr = ChatManager::new(2);
+        mgr.post_message(ChatMessage::system("one".into()));
+        mgr.post_message(ChatMessage::system("two".into()));
+        mgr.post_message(ChatMessage::system("three".into()));
+        let history = mgr.get_lobby_history(10);
+        assert_eq!(history.len(), 2);
+        assert_eq!(history[1].content, "three");
+    }
+
+    #[test]
+    fn chat_command_parse_handles_non_commands() {
+        assert!(ChatCommand::parse("hello world").is_none());
     }
 }
