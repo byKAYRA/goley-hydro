@@ -5,7 +5,7 @@
 //! and match kickoff parameters.
 //!
 //! Ground truth references:
-//! - `GOLEY_PROTOKOL_VE_OYUN_AKISI_SPESIFIKASYONU.md` (Â§2.5, Â§4.5, Â§4.6)
+//! - `GOLEY_PROTOKOL_VE_OYUN_AKISI_SPESIFIKASYONU.md` (Ã‚Â§2.5, Ã‚Â§4.5, Ã‚Â§4.6)
 //! - Measured IDA client handlers:
 //!   - `sub_A867C0` (107, 0) Case 1 (8-dword match parameters, skips +0xDC)
 //!   - `sub_A80650` (106, 0) GameRoomPane opener
@@ -99,7 +99,7 @@ impl GameMode {
 
 /// Match simulation parameters passed into `gameCtx + 0x2C` via opcode (107, 0).
 ///
-/// MEASURED from `sub_A867C0` (Â§4.6):
+/// MEASURED from `sub_A867C0` (Ã‚Â§4.6):
 ///   [+0xC9] bMatchReady = 1
 ///   [+0xCC] dwHomeClubId (u32 LE)
 ///   [+0xD0] dwAwayClubId (u32 LE)
@@ -769,7 +769,7 @@ impl RoomManager {
 
 /// Builds opcode (107, 0) Match Setup Push payload.
 ///
-/// Layout measured in `sub_A867C0` (Â§4.6):
+/// Layout measured in `sub_A867C0` (Ã‚Â§4.6):
 /// - Offset 0..4: Scrambled opcode (107, 0)
 /// - Offset 9: Mode selector = 1 (match setup / branch 0 in sub_A867C0)
 /// - Offset 0x0C..0x10: dwHomeClubId (u32 LE)
@@ -802,7 +802,7 @@ pub fn build_match_setup_107_0(params: &MatchParams) -> Vec<u8> {
 
 /// Builds opcode (0, 5) Peer Endpoint Ack / Battle Relay address payload.
 ///
-/// Layout measured in `sub_A754A0` (Â§2.4):
+/// Layout measured in `sub_A754A0` (Ã‚Â§2.4):
 /// - Offset 0..4: Scrambled opcode (0, 5)
 /// - Offset 7..11: IPv4 address
 /// - Offset 11..13: Port (u16 LE)
@@ -821,7 +821,7 @@ pub fn build_peer_endpoint_0_5(relay_addr: SocketAddr) -> Vec<u8> {
 
 /// Builds opcode (106, 0) GameRoomPane opener payload.
 ///
-/// Layout measured in `sub_A80650` (Â§4.5):
+/// Layout measured in `sub_A80650` (Ã‚Â§4.5):
 /// - Offset 0..4: Scrambled opcode (106, 0)
 /// - Offset 9: Room ID / mode selector
 #[must_use]
@@ -834,7 +834,7 @@ pub fn build_game_room_open_106_0(room_id: u32) -> Vec<u8> {
 
 /// Builds opcode (3, 3) Game Room Setup Confirmation payload.
 ///
-/// Layout measured in `sub_A8F920` (Â§4.5):
+/// Layout measured in `sub_A8F920` (Ã‚Â§4.5):
 /// - Offset 0..4: Scrambled opcode (3, 3)
 /// - Offset 6: sub-code (0)
 /// - Offset 7: status (0 = success -> opens GameRoomPane)
@@ -849,7 +849,7 @@ pub fn build_game_room_setup_3_3() -> Vec<u8> {
 
 /// Builds opcode (3, 20) Match Start / Countdown Trigger payload.
 ///
-/// Layout measured in `sub_A803A0` (Â§4.6):
+/// Layout measured in `sub_A803A0` (Ã‚Â§4.6):
 /// - Offset 0..4: Scrambled opcode (3, 20)
 /// - Offset 7: action (1 = triggers ShowTimeCounter / ShowGameStart)
 #[must_use]
@@ -1040,5 +1040,16 @@ mod tests {
         // Host leaves -> room deleted
         mgr.leave_room(room_id, 100).unwrap();
         assert!(mgr.get_room(room_id).is_none());
+    }
+}
+
+#[cfg(test)]
+mod hydro_room_manager_tests {
+    use super::*;
+
+    #[test]
+    fn new_room_manager_starts_empty() {
+        let mgr = RoomManager::new();
+        assert!(mgr.list_rooms().is_empty());
     }
 }
