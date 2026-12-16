@@ -526,3 +526,14 @@ mod hydro_auth_tests {
         assert_eq!(stripped, plain);
     }
 }
+#[cfg(test)]
+mod hydro_auth_wire_tests {
+    use super::*;
+
+    #[test]
+    fn wire_len_for_always_covers_plain_len() {
+        for len in 1..=64 {
+            assert!(wire_len_for(len) >= len);
+        }
+    }
+}
