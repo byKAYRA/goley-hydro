@@ -4,7 +4,7 @@
 //! and slash command parsing (/ready, /start, /leave, /help, etc.).
 //!
 //! Ground truth references:
-//! - `GOLEY_PROTOKOL_VE_OYUN_AKISI_SPESIFIKASYONU.md` (Â§4.5, Â§5.1)
+//! - `GOLEY_PROTOKOL_VE_OYUN_AKISI_SPESIFIKASYONU.md` (Ã‚Â§4.5, Ã‚Â§5.1)
 //! - Measured IDA client handlers:
 //!   - `sub_A8D7A0` (3, 16): Chat invitation / notice text resolution (10049, 10050, 10034, 10078)
 //!   - `sub_A8D580` (3, 26): Multi-pane refresh (`GameRoomChat`, `Lobby`, `PlayChat`, `Messenger`)
@@ -325,5 +325,19 @@ mod hydro_chat_tests {
     #[test]
     fn chat_command_parse_handles_non_commands() {
         assert!(ChatCommand::parse("hello world").is_none());
+    }
+}
+#[cfg(test)]
+mod hydro_chat_room_tests {
+    use super::*;
+
+    #[test]
+    fn room_history_is_isolated_by_room_id() {
+        let mut mgr = ChatManager::new(10);
+        mgr.post_message(ChatMessage::new(1, "A".into(), ChatScope::Room(10), "r10".into()));
+        mgr.post_message(ChatMessage::new(2, "B".into(), ChatScope::Room(20), "r20".into()));
+        let r10 = mgr.get_room_history(10, 10);
+        assert_eq!(r10.len(), 1);
+        assert_eq!(r10[0].content, "r10");
     }
 }
