@@ -1,4 +1,4 @@
-﻿//! Match completion reward calculation for Gold, JoyPara, and Manager EXP.
+//! Match completion reward calculation for Gold, JoyPara, and Manager EXP.
 
 /// Outcome of a completed match from the local player's perspective.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -64,5 +64,18 @@ mod tests {
         let r5 = calculate_match_rewards(MatchOutcome::Win, false, 5);
         let r10 = calculate_match_rewards(MatchOutcome::Win, false, 10);
         assert_eq!(r5, r10);
+    }
+}
+
+#[cfg(test)]
+mod extra_rewards_tests {
+    use super::*;
+
+    #[test]
+    fn ranked_draw_rewards_match_expected_baseline() {
+        let r = calculate_match_rewards(MatchOutcome::Draw, false, 0);
+        assert_eq!(r.gold, 500);
+        assert_eq!(r.joypara, 8);
+        assert_eq!(r.exp, 300);
     }
 }
