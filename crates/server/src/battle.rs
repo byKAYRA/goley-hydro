@@ -109,14 +109,14 @@ pub const MATCH_TICK_RATE_HZ: u32 = 30;
 pub const MATCH_TICK_INTERVAL_MS: u64 = 1000 / MATCH_TICK_RATE_HZ as u64; // 33 ms
 
 /// Standard football pitch dimensions (meters)
-pub const PITCH_HALF_LENGTH: f32 = 52.5; // Goal line at x = Ãƒâ€šÃ‚Â±52.5
-pub const PITCH_HALF_WIDTH: f32 = 34.0;  // Touch line at y = Ãƒâ€šÃ‚Â±34.0
+pub const PITCH_HALF_LENGTH: f32 = 52.5; // Goal line at x = ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±52.5
+pub const PITCH_HALF_WIDTH: f32 = 34.0;  // Touch line at y = ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±34.0
 
 /// Ball physics constants
 pub const BALL_FRICTION: f32 = 0.98;     // Velocity decay per tick
 pub const BALL_MAX_SPEED: f32 = 30.0;    // Maximum ball speed (m/s equivalent)
 pub const BALL_RADIUS: f32 = 0.11;       // Ball radius for collision
-pub const GOAL_WIDTH_HALF: f32 = 3.66;   // Goal posts at y = Ãƒâ€šÃ‚Â±3.66
+pub const GOAL_WIDTH_HALF: f32 = 3.66;   // Goal posts at y = ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±3.66
 
 /// Match timing constants (seconds)
 pub const MATCH_HALF_DURATION_SECS: u32 = 45 * 60; // 45 minutes per half
@@ -1483,7 +1483,7 @@ async fn setup_client_battle_room(
     peer: Arc<PeerSession>,
     state: Arc<BattleServerState>,
 ) {
-    let rooms = state.rooms.write().await;
+    let mut rooms = state.rooms.write().await;
 
     // Look for an existing open room with waiting host, or create a new one
     let mut target_room_id = None;
@@ -1594,7 +1594,7 @@ pub async fn create_practice_battle_room(
     away_club_id: u32,
     duration: u32,
 ) -> u32 {
-    let rooms = state.rooms.write().await;
+    let mut rooms = state.rooms.write().await;
     let new_id = state.allocate_room_id();
     let group_id = state.allocate_group_id();
     let p2p_key: [u8; 16] = random();
@@ -1699,7 +1699,7 @@ async fn cleanup_peer_session(host_id: u32, state: &BattleServerState) {
     let mut sessions = state.sessions.write().await;
     sessions.remove(&host_id);
 
-    let rooms = state.rooms.write().await;
+    let mut rooms = state.rooms.write().await;
     let mut empty_rooms = Vec::new();
     for (&id, room_lock) in rooms.iter() {
         let mut room = room_lock.write().await;
@@ -2616,7 +2616,7 @@ fn simulate_ball_physics(room: &mut BattleRoom) {
         if ball.vy.abs() < MIN_VELOCITY { ball.vy = 0.0; }
         if ball.vz.abs() < MIN_VELOCITY { ball.vz = 0.0; }
 
-        // Wall collisions (touch lines at y = Ãƒâ€šÃ‚Â±PITCH_HALF_WIDTH)
+        // Wall collisions (touch lines at y = ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±PITCH_HALF_WIDTH)
         if ball.y > PITCH_HALF_WIDTH - BALL_RADIUS {
             ball.y = PITCH_HALF_WIDTH - BALL_RADIUS;
             ball.vy = -ball.vy * 0.5; // Bounce with energy loss
@@ -2625,7 +2625,7 @@ fn simulate_ball_physics(room: &mut BattleRoom) {
             ball.vy = -ball.vy * 0.5;
         }
 
-        // Goal line collisions (x = Ãƒâ€šÃ‚Â±PITCH_HALF_LENGTH) - but only outside goal posts
+        // Goal line collisions (x = ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±PITCH_HALF_LENGTH) - but only outside goal posts
         // The actual goal detection is handled separately in check_goal_detection
         // Here we just bounce off the goal line area outside the posts
         if ball.x > PITCH_HALF_LENGTH - BALL_RADIUS {
