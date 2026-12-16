@@ -53,7 +53,7 @@ pub struct LobbyServerConfig {
 /// Global shared name of the last team created in the wizard.
 pub static LAST_CREATED_TEAM_NAME: std::sync::RwLock<Option<String>> = std::sync::RwLock::new(None);
 
-/// Global shared club ID of the last team created in the wizard (e.g. 71301 for FenerbahÃƒÂ§e, 71302 for Galatasaray, etc.).
+/// Global shared club ID of the last team created in the wizard (e.g. 71301 for FenerbahÃƒÆ’Ã‚Â§e, 71302 for Galatasaray, etc.).
 pub static LAST_CREATED_CLUB_ID: std::sync::RwLock<Option<u32>> = std::sync::RwLock::new(None);
 
 /// Active user session in the lobby.
@@ -508,7 +508,7 @@ async fn handle_lobby_connection(
                 // 3. Fallback
                 current_nickname = nick_opt.unwrap_or_else(|| "GoleyKaptan".to_string());
 
-                // Read selected club_id from LAST_CREATED_CLUB_ID or fallback to FenerbahÃƒÂ§e (71301)
+                // Read selected club_id from LAST_CREATED_CLUB_ID or fallback to FenerbahÃƒÆ’Ã‚Â§e (71301)
                 let current_club_id = LAST_CREATED_CLUB_ID
                     .read()
                     .ok()
@@ -559,7 +559,7 @@ async fn handle_lobby_connection(
                 tx.send(PKT_44_CHANNEL_4.to_vec())?;
                 tx.send(PKT_45_CHANNEL_5.to_vec())?;
 
-                // Player summary (5, 5): 5,000 AltÃ„Â±n, 5,000 JoyPara, Level 1
+                // Player summary (5, 5): 5,000 AltÃƒâ€Ã‚Â±n, 5,000 JoyPara, Level 1
                 tx.send(crate::entry::build_player_summary(5_000, 5_000, 1))?;
 
                 // Multi-League & League Clubs (7, 0) and (5, 4)
@@ -642,7 +642,7 @@ async fn handle_lobby_connection(
                             .map(|s| (s.gold, s.joypara, s.level))
                             .unwrap_or((5_000, 5_000, 1))
                     };
-                    // Send dynamic player summary with current AltÃ„Â±n, JoyPara, Level
+                    // Send dynamic player summary with current AltÃƒâ€Ã‚Â±n, JoyPara, Level
                     tx.send(crate::entry::build_player_summary(gold, joypara, level))?;
                     tx.send(PKT_38_GAME_103_2.to_vec())?;
                     tx.send(PKT_39_GAME_103_10.to_vec())?;
@@ -1150,7 +1150,7 @@ async fn handle_lobby_connection(
                     info!(
                         event_type = "shop_quad_pane_requested",
                         peer_addr = %peer_addr,
-                        "Client requested shop quad-pane open (5, 6) Ã¢â‚¬â€ replying with 710B activator"
+                        "Client requested shop quad-pane open (5, 6) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â replying with 710B activator"
                     );
                     tx.send(crate::shop::build_shop_quad_pane_5_6())?;
                 }
@@ -1160,7 +1160,7 @@ async fn handle_lobby_connection(
                     info!(
                         event_type = "shop_categories_requested",
                         peer_addr = %peer_addr,
-                        "Client requested shop category tabs (100, 4) Ã¢â‚¬â€ replying with (100, 3) categories"
+                        "Client requested shop category tabs (100, 4) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â replying with (100, 3) categories"
                     );
                     tx.send(crate::shop::build_shop_categories_100_3())?;
                 }
@@ -1170,7 +1170,7 @@ async fn handle_lobby_connection(
                     info!(
                         event_type = "shop_catalog_requested",
                         peer_addr = %peer_addr,
-                        "Client requested shop catalog items (100, 1) Ã¢â‚¬â€ replying with 55 authentic catalog items"
+                        "Client requested shop catalog items (100, 1) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â replying with 55 authentic catalog items"
                     );
                     tx.send(crate::shop::build_shop_catalog_100_1())?;
                 }
@@ -1197,9 +1197,7 @@ async fn handle_lobby_connection(
                     let next_inst = (st.next_account_id.fetch_add(1, Ordering::SeqCst) & 0x00FFFFFF) | 0x00FB6800;
 
                     if let Some(session) = st.sessions.get_mut(&aid) {
-                        if session.gold >= pack.price_gold && session.joypara >= pack.price_joypara {
-                            session.gold -= pack.price_gold;
-                            session.joypara -= pack.price_joypara;
+                        if crate::shop::try_purchase_pack(pack, &mut session.gold, &mut session.joypara, 0).is_ok() {
                             session.active_packs.insert(next_inst, (pack.pack_id, pack.card_count));
 
                             info!(
@@ -1279,7 +1277,7 @@ async fn handle_lobby_connection(
                     tx.send(crate::shop::build_pack_consumed_27_4(inst_id))?;
                 }
 
-                // (27, 0): Card inventory request (e.g. opening TakÃ„Â±m/Team pane)
+                // (27, 0): Card inventory request (e.g. opening TakÃƒâ€Ã‚Â±m/Team pane)
                 (27, 0) => {
                     let aid = account_id.unwrap_or(1001);
                     let club_id = state
@@ -1418,7 +1416,7 @@ async fn handle_lobby_connection(
                     tx.send(resp)?;
                 }
 
-                // Unmeasured opcodes Ã¢â‚¬â€ log for reverse engineering and reply with minimal ack
+                // Unmeasured opcodes ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â log for reverse engineering and reply with minimal ack
                 _ => {
                     info!(
                         event_type = "lobby_unhandled_opcode",
@@ -1426,7 +1424,7 @@ async fn handle_lobby_connection(
                         opcode_main = main,
                         opcode_sub = sub,
                         decrypted_len = decrypted.len(),
-                        "Lobby received opcode ({main}, {sub}) Ã¢â‚¬â€ echoing minimal frame"
+                        "Lobby received opcode ({main}, {sub}) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â echoing minimal frame"
                     );
                     let mut resp = vec![0u8; 16];
                     resp[0..4].copy_from_slice(&scramble_opcode(main, sub).to_le_bytes());
