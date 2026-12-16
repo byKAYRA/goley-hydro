@@ -79,3 +79,22 @@ mod extra_rewards_tests {
         assert_eq!(r.exp, 300);
     }
 }
+/// Applies earned EXP to a manager's level and remaining EXP (1000 EXP per level).
+pub fn apply_exp_progression(mut level: u32, mut exp: u32, earned_exp: u32) -> (u32, u32) {
+    exp = exp.saturating_add(earned_exp);
+    while exp >= 1000 {
+        exp -= 1000;
+        level = level.saturating_add(1);
+    }
+    (level, exp)
+}
+
+#[cfg(test)]
+mod progression_tests {
+    use super::*;
+
+    #[test]
+    fn apply_exp_progression_handles_multi_level_up() {
+        assert_eq!(apply_exp_progression(1, 800, 1500), (3, 300));
+    }
+}
