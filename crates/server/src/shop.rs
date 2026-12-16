@@ -363,10 +363,10 @@ pub static PACK_DEFINITIONS: &[PackDefinition] = &[
     PackDefinition { sku: "TCP00021", pack_id: 5,  name_tr: "Tam Paket (20)", price_gold: 80_000, price_joypara: 0, card_count: 20, min_grade: 0 },
     PackDefinition { sku: "TCP00041", pack_id: 31, name_tr: "Tam Paket (40)", price_gold: 250_000, price_joypara: 0, card_count: 40, min_grade: 0 },
 
-    // Altın Tam Paketler
-    PackDefinition { sku: "TCP00012", pack_id: 30, name_tr: "Altın Tam Paket (10)", price_gold: 180_000, price_joypara: 0, card_count: 10, min_grade: 2 },
-    PackDefinition { sku: "TCP00022", pack_id: 29, name_tr: "Altın Tam Paket (20)", price_gold: 300_000, price_joypara: 0, card_count: 20, min_grade: 2 },
-    PackDefinition { sku: "TCP00042", pack_id: 28, name_tr: "Altın Tam Paket (40)", price_gold: 500_000, price_joypara: 0, card_count: 40, min_grade: 2 },
+    // AltÄ±n Tam Paketler
+    PackDefinition { sku: "TCP00012", pack_id: 30, name_tr: "AltÄ±n Tam Paket (10)", price_gold: 180_000, price_joypara: 0, card_count: 10, min_grade: 2 },
+    PackDefinition { sku: "TCP00022", pack_id: 29, name_tr: "AltÄ±n Tam Paket (20)", price_gold: 300_000, price_joypara: 0, card_count: 20, min_grade: 2 },
+    PackDefinition { sku: "TCP00042", pack_id: 28, name_tr: "AltÄ±n Tam Paket (40)", price_gold: 500_000, price_joypara: 0, card_count: 40, min_grade: 2 },
 
     // Bronz Tam Paketler
     PackDefinition { sku: "TCP00010", pack_id: 36, name_tr: "Bronz Tam Paket (10)", price_gold: 40_000, price_joypara: 0, card_count: 10, min_grade: 0 },
@@ -388,10 +388,10 @@ pub static PACK_DEFINITIONS: &[PackDefinition] = &[
     PackDefinition { sku: "PCP90010", pack_id: 12, name_tr: "Premium Oyuncu Paketi (10)", price_gold: 0, price_joypara: 9_900, card_count: 10, min_grade: 3 },
     PackDefinition { sku: "TCP90030", pack_id: 37, name_tr: "Premium Tam Paket (30)", price_gold: 0, price_joypara: 19_800, card_count: 30, min_grade: 3 },
 
-    // Ender & Özel Paketler
+    // Ender & Ã–zel Paketler
     PackDefinition { sku: "RAR00325", pack_id: 872, name_tr: "Ender Oyuncu Paketi (5)", price_gold: 50_000, price_joypara: 0, card_count: 5, min_grade: 2 },
     PackDefinition { sku: "RAR00326", pack_id: 873, name_tr: "Ender Oyuncu Paketi (3)", price_gold: 30_000, price_joypara: 0, card_count: 3, min_grade: 2 },
-    PackDefinition { sku: "SPE00100", pack_id: 904, name_tr: "Özel Oyuncu Paketi (1)", price_gold: 15_000, price_joypara: 0, card_count: 1, min_grade: 1 },
+    PackDefinition { sku: "SPE00100", pack_id: 904, name_tr: "Ã–zel Oyuncu Paketi (1)", price_gold: 15_000, price_joypara: 0, card_count: 1, min_grade: 1 },
 ];
 
 pub static DEFAULT_PACK: PackDefinition = PackDefinition {
@@ -659,5 +659,19 @@ mod tests {
 
         let p_27_4 = build_pack_consumed_27_4(0xFB6813);
         assert_eq!(p_27_4.len(), 16);
+    }
+}
+
+#[cfg(test)]
+mod hydro_shop_tests {
+    use super::*;
+
+    #[test]
+    fn pack_drop_is_deterministic_for_same_seed() {
+        let pack = find_pack_by_id(1);
+        let a = generate_pack_drop(pack, 42);
+        let b = generate_pack_drop(pack, 42);
+        assert_eq!(a, b);
+        assert!(!a.is_empty());
     }
 }
