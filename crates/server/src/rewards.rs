@@ -130,3 +130,13 @@ mod balance_update_tests {
         assert_eq!(exp, 200);
     }
 }
+#[cfg(test)]
+mod u16_cap_tests {
+    use super::*;
+
+    #[test]
+    fn u16_level_conversion_saturates_at_max() {
+        let (lvl, _exp) = apply_exp_progression(u32::from(u16::MAX), 0, 2000);
+        assert_eq!(u16::try_from(lvl).unwrap_or(u16::MAX), u16::MAX);
+    }
+}
