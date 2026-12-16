@@ -102,7 +102,7 @@ impl CaptureReport {
             ));
         }
         if self.summaries.is_empty() {
-            output.push_str("| no | Ã¢â‚¬â€ | Ã¢â‚¬â€ | Ã¢â‚¬â€ | 0 | no observations |\n");
+            output.push_str("| no | ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â | ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â | ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â | 0 | no observations |\n");
         }
         output.push_str("\n## Termination observations\n\n");
         output.push_str("| API | Status | Caller | Count |\n");
@@ -117,7 +117,7 @@ impl CaptureReport {
             ));
         }
         if self.termination_summaries.is_empty() {
-            output.push_str("| Ã¢â‚¬â€ | Ã¢â‚¬â€ | Ã¢â‚¬â€ | 0 |\n");
+            output.push_str("| ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â | ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â | ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â | 0 |\n");
         }
         output
     }
