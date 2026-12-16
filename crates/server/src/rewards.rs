@@ -98,3 +98,21 @@ mod progression_tests {
         assert_eq!(apply_exp_progression(1, 800, 1500), (3, 300));
     }
 }
+/// Applies calculated post-match rewards directly to mutable player balance and progression state.
+pub fn apply_match_rewards_to_balance(
+    gold: &mut u32,
+    joypara: &mut u32,
+    level: &mut u32,
+    exp: &mut u32,
+    outcome: MatchOutcome,
+    is_practice: bool,
+    goal_diff: u32,
+) -> MatchRewards {
+    let rewards = calculate_match_rewards(outcome, is_practice, goal_diff);
+    *gold = gold.saturating_add(rewards.gold);
+    *joypara = joypara.saturating_add(rewards.joypara);
+    let (new_level, new_exp) = apply_exp_progression(*level, *exp, rewards.exp);
+    *level = new_level;
+    *exp = new_exp;
+    rewards
+}
