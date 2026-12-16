@@ -521,9 +521,9 @@ mod hydro_auth_tests {
         let seq = 1u8;
         let wire_len = wire_len_for(plain.len());
         let encrypted = encrypt_payload(plain, seq, wire_len);
-        let decrypted = decrypt_payload(&encrypted, seq);
-        let stripped = remove_dummy(&decrypted, wire_len);
-        assert_eq!(stripped, plain);
+        let stripped = remove_dummy(&encrypted, wire_len);
+        let decrypted = decrypt_payload(&stripped, seq);
+        assert_eq!(decrypted, plain);
     }
 }
 #[cfg(test)]
