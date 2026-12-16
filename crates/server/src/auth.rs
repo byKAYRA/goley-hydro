@@ -510,3 +510,19 @@ mod tests {
         assert_eq!(decrypted, plain);
     }
 }
+
+#[cfg(test)]
+mod hydro_auth_tests {
+    use super::*;
+
+    #[test]
+    fn encrypt_and_decrypt_payload_round_trips() {
+        let plain = b"GOLEY_AUTH_TEST_PAYLOAD";
+        let seq = 1u8;
+        let wire_len = wire_len_for(plain.len());
+        let encrypted = encrypt_payload(plain, seq, wire_len);
+        let decrypted = decrypt_payload(&encrypted, seq);
+        let stripped = remove_dummy(&decrypted, wire_len);
+        assert_eq!(stripped, plain);
+    }
+}
