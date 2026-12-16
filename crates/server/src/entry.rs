@@ -166,20 +166,20 @@ const STARTER_RECORD_SIZE: usize = 582;
 /// `card_insert_batch` (`0xA5C5F0`) which inserts into `session+0x3500`.
 ///
 /// Record layout:
-///   [0..4]   card_id   (u32 LE) — maps to RB-tree key0 at node+0x10
-///   [4..8]   season_id (u32 LE) — maps to RB-tree key1 at node+0x14
+///   [0..4]   card_id   (u32 LE) â€” maps to RB-tree key0 at node+0x10
+///   [4..8]   season_id (u32 LE) â€” maps to RB-tree key1 at node+0x14
 ///   [8..0xD9] card display data (0xD1 = 209 bytes)
 const CARD_RECORD_SIZE: usize = 0xD9;
 
 /// Builds starter league and card records for the team creation wizard (`CreateTeamPane`).
 ///
-/// Populates 5 league categories (Süper Lig, La Liga, Premier League, Serie A, Bundesliga)
+/// Populates 5 league categories (SÃ¼per Lig, La Liga, Premier League, Serie A, Bundesliga)
 /// with valid enabled flags, club IDs, and starter player cards so that Stage 2
 /// (league tabs & club emblems) and Stage 3 (starter cards) are fully populated in the client UI.
 const TOURNAMENT_RECORD_SIZE: usize = 208; // 0xD0 bytes
 
 const LEAGUE_CATEGORIES: [u32; 5] = [7, 3, 4, 8, 100];
-const LEAGUE_NAMES: [&str; 5] = ["Süper Lig", "G.Avrupa", "B.Avrupa", "K.Avrupa", "K-Lig"];
+const LEAGUE_NAMES: [&str; 5] = ["SÃ¼per Lig", "G.Avrupa", "B.Avrupa", "K.Avrupa", "K-Lig"];
 
 fn build_tournament_records() -> Vec<u8> {
     let mut payload = vec![0u8; 9 + 5 * TOURNAMENT_RECORD_SIZE];
@@ -264,18 +264,18 @@ pub fn build_tutorial_match_frame(
     payload
 }
 
-/// Real 2013 club IDs for Turkish Süper Lig (Category 7).
+/// Real 2013 club IDs for Turkish SÃ¼per Lig (Category 7).
 ///
 /// Measured from `TeamBook_Server.vlcache` (rows 512..521, Year 2013):
-/// - 71301: FYB (Fenerbahçe / Flying Bird)
+/// - 71301: FYB (FenerbahÃ§e / Flying Bird)
 /// - 71302: KOJ (Galatasaray / King of Jungle)
-/// - 71303: DEG (Beşiktaş / Dark Eagle)
+/// - 71303: DEG (BeÅŸiktaÅŸ / Dark Eagle)
 /// - 71304: NLS (Trabzonspor / Northlanders)
 /// - 71305: WCR (Bursaspor / Wild Cross)
 /// - 71306: NHA (Kayserispor / Northern Hawks)
 /// - 71307: SFA (Gaziantepspor / Southern Falcons)
-/// - 71308: WOA (Gençlerbirliği / Wind of Anatolia)
-/// - 71309: STI (Kasımpaşa / Snow Tigers)
+/// - 71308: WOA (GenÃ§lerbirliÄŸi / Wind of Anatolia)
+/// - 71309: STI (KasÄ±mpaÅŸa / Snow Tigers)
 /// - 71310: AWA (Sivasspor / Anatolian Warriors)
 pub const TURKEY_SUPER_LIG_CLUBS_2013: [u32; 10] = [
     71301, 71302, 71303, 71304, 71305, 71306, 71307, 71308, 71309, 71310,
@@ -322,7 +322,7 @@ pub fn real_club_ids_for_category(category_id: u32) -> &'static [u32] {
     }
 }
 
-/// Real star player cards for Turkish Süper Lig (Category 7).
+/// Real star player cards for Turkish SÃ¼per Lig (Category 7).
 ///
 /// Measured from `TeamSelect_Server.vlcache` (Row 44: FYB):
 /// - P1: Dirk Kuyt (113701110)
@@ -387,7 +387,7 @@ pub const PLAYER_DATA_BLOCK_SIZE: usize = 704;
 /// `sub_A876C0` / `sub_A86B60`:
 /// - `[0x00..0x04]`: Unknown header dword (0).
 /// - `[0x04..0xA4]`: Manager name UTF-16LE, up to 80 chars, zero-padded.
-/// - `[0xA4]` (164): Initial selected league index (1-based: 1 = Süper Lig),
+/// - `[0xA4]` (164): Initial selected league index (1-based: 1 = SÃ¼per Lig),
 ///   copied by `sub_A876C0` into `session+0x362C`.
 /// - Other bytes remain 0.
 #[must_use]
@@ -444,9 +444,9 @@ pub fn parse_team_name_request(decrypted: &[u8]) -> TeamNameRequest {
 /// Build a (5,4) league-clubs response payload.
 ///
 /// MEASURED client handler sub_A75110:
-///   reads 5 blocks × 255 bytes from msg+5 → game data manager gd+0x3D8..0x8D3
+///   reads 5 blocks Ã— 255 bytes from msg+5 â†’ game data manager gd+0x3D8..0x8D3
 ///   sets gameCtx+0x2114 |= 0x20 (UI dirty flag)
-///   minimum payload: 4 (opcode) + 1 (pad) + 5×255 = 1280 bytes
+///   minimum payload: 4 (opcode) + 1 (pad) + 5Ã—255 = 1280 bytes
 fn build_league_clubs_records() -> Vec<u8> {
     let mut payload = vec![0u8; 5 + 5 * 255];
     payload[0..4].copy_from_slice(&scramble_opcode(5, 4).to_le_bytes());
@@ -475,13 +475,13 @@ fn build_league_clubs_records() -> Vec<u8> {
 
 /// Authentic starter player card IDs for the selected club.
 ///
-/// Resolves via `starter_rosters` for all 10 Süper Lig clubs.
+/// Resolves via `starter_rosters` for all 10 SÃ¼per Lig clubs.
 /// For other categories, falls back to the category default roster.
 fn starter_cards_for_league(league_cat_id: u32) -> [u32; 11] {
     crate::starter_rosters::get_roster_by_category(league_cat_id).starters
 }
 
-/// Returns the starter 11 for a specific club_id (e.g. 71301 = Fenerbahçe).
+/// Returns the starter 11 for a specific club_id (e.g. 71301 = FenerbahÃ§e).
 pub fn starter_cards_for_club(club_id: u32) -> [u32; 11] {
     crate::starter_rosters::starter_cards_for_club(club_id)
 }
@@ -589,29 +589,29 @@ fn build_starter_league_records() -> Vec<u8> {
     records
 }
 
-/// Builds a (8,1) S→C card batch message that populates the card RB-tree
+/// Builds a (8,1) Sâ†’C card batch message that populates the card RB-tree
 /// at `session+0x3500`.
 ///
 /// MEASURED client handler `sub_A80580` (RMI dispatch case 8, sub-opcode 1):
-///   msg[0x04] = flag byte (1 → triggers initial sync via `sub_A7E500`)
+///   msg[0x04] = flag byte (1 â†’ triggers initial sync via `sub_A7E500`)
 ///   msg[0x0A] = record count (byte)
-///   msg[0x0B..] = N × 0xD9 (217) byte card records
+///   msg[0x0B..] = N Ã— 0xD9 (217) byte card records
 ///   Each record is passed to `card_insert_batch` (`0xA5C5F0`) which:
 ///     1. Looks up record[8] in the card database RB-tree at `[root+0x20]+0x2BC`
 ///     2. If found, inserts the full 0xD9-byte record into RB-tree at `session+0x3500`
 ///     3. Sets `session[0x2114] |= 1` (cards-loaded flag)
 ///
 /// Record layout:
-///   [0..4]   card_id   (u32 LE) — RB-tree key0 at node+0x10
-///   [4..8]   season_id (u32 LE) — RB-tree key1 at node+0x14
-///   [8..C]   card_data_id (u32 LE) — key in gd+0x2BC card database tree
+///   [0..4]   card_id   (u32 LE) â€” RB-tree key0 at node+0x10
+///   [4..8]   season_id (u32 LE) â€” RB-tree key1 at node+0x14
+///   [8..C]   card_data_id (u32 LE) â€” key in gd+0x2BC card database tree
 ///   [C..D9]  display data (209 bytes, zeroed)
 ///
-/// Wire format: `[scramble(8,1):4 LE][flag:1][pad:5][count:1][records:N×0xD9]`
+/// Wire format: `[scramble(8,1):4 LE][flag:1][pad:5][count:1][records:NÃ—0xD9]`
 ///
-/// ORDER MATTERS — the renderer `sub_C1638A` reads the selected league's starter
+/// ORDER MATTERS â€” the renderer `sub_C1638A` reads the selected league's starter
 /// record pairs at rec+0xED and looks each `(card_id, season)` up in the session
-/// tree `session+0x3500` via `sub_A5A9A0`. Missing record ⇒ NULL ⇒ blank
+/// tree `session+0x3500` via `sub_A5A9A0`. Missing record â‡’ NULL â‡’ blank
 /// silhouette (jump 0x00C167F9). The batch is trimmed after building, so the
 /// records the renderer needs MUST come first:
 ///   (primary_club, 13), (manager 1, 12), then the 14 player cards (32202-32215).
@@ -620,7 +620,7 @@ pub fn build_card_batch(club_or_cat_id: u32) -> Vec<u8> {
     // card_insert_batch validates record[8] against this tree; if missing the
     // card is silently skipped and the RB-tree stays empty.
     //
-    // For Süper Lig clubs (71301-71310), card_id == card_data_id (30xxx range).
+    // For SÃ¼per Lig clubs (71301-71310), card_id == card_data_id (30xxx range).
     // For 2002 WC special cards (32xxx), card_data_id is 102933xxx.
     // The roster system provides the correct card IDs per club.
     let mut card_records: Vec<(u32, u32, u32)> = Vec::new();
@@ -634,11 +634,11 @@ pub fn build_card_batch(club_or_cat_id: u32) -> Vec<u8> {
     // to avoid NULL pointer dereference at RVA 0x0080C4C7 in GrowthSelectFormation!
     card_records.push((primary_club_id, 13, 202_933_000));
 
-    // 2. Manager card (Slot 12, id=1) - Type 3 Manager CDD: 302933001 (Şenol Güneş)
+    // 2. Manager card (Slot 12, id=1) - Type 3 Manager CDD: 302933001 (Åenol GÃ¼neÅŸ)
     card_records.push((1, 12, 302_933_001));
 
     // 3. All 16 player cards (11 starters + 5 reserves) for the selected club.
-    // For Süper Lig clubs, card_id is 30xxx but client catalog doesn't have 30xxx entries.
+    // For SÃ¼per Lig clubs, card_id is 30xxx but client catalog doesn't have 30xxx entries.
     // TEMPORARY FIX: Use emblem CDD (202933000) as card_data_id for all player cards
     // since it's confirmed to exist in client catalog. Proper fix needs catalog analysis.
     let all_cards = roster.all_player_cards();
@@ -659,7 +659,7 @@ pub fn build_card_batch(club_or_cat_id: u32) -> Vec<u8> {
             32213 => 102_933_200,
             32214 => 102_933_220,
             32215 => 102_933_230,
-            // TEMP FIX: For Süper Lig 30xxx cards, use emblem CDD (202933000)
+            // TEMP FIX: For SÃ¼per Lig 30xxx cards, use emblem CDD (202933000)
             // which is confirmed to exist in client catalog (gd+0x2BC)
             _ => 202_933_000,
         };
@@ -689,7 +689,7 @@ pub fn build_card_batch(club_or_cat_id: u32) -> Vec<u8> {
     let total = 4 + 1 + 5 + 1 + card_records.len() * CARD_RECORD_SIZE;
     let mut p = vec![0u8; total];
     p[0..4].copy_from_slice(&scramble_opcode(8, 1).to_le_bytes());
-    p[4] = 0; // flag = 0 → normal insert, sets cards_loaded bit (0x2114 |= 1)
+    p[4] = 0; // flag = 0 â†’ normal insert, sets cards_loaded bit (0x2114 |= 1)
                // flag = 1 calls 0xA7E500 (RMI send) and skips cards_loaded flag!
     // p[5..9] = padding (zero)
     p[0x0A] = count;
@@ -752,7 +752,7 @@ fn card_batch_hold_ms() -> Option<u64> {
         .map(|v| v.parse().ok().unwrap_or(20_000))
 }
 
-/// State Transition OK (0,1) response — `sub_A90670` handler layout.
+/// State Transition OK (0,1) response â€” `sub_A90670` handler layout.
 ///
 /// MEASURED client handler sub_A90670:
 ///   [esi+0x0F] = status (byte): 0 = Success
@@ -770,7 +770,7 @@ fn build_state_transition_ok() -> Vec<u8> {
 /// Build a (5,5) player-summary response payload matching the static PKT_37 format.
 ///
 /// MEASURED client handler sub_A76CC0:
-///   reads 73 bytes from msg+9 → game data manager gd+0x8D3..0x916
+///   reads 73 bytes from msg+9 â†’ game data manager gd+0x8D3..0x916
 ///   sets gameCtx+0x2114 |= 0x800 (UI dirty flag)
 ///   first dword of the 73-byte record = PlayerPoint (displayed on status bar)
 ///   minimum payload: 4 (opcode) + 5 (pad) + 73 = 82 bytes
@@ -794,18 +794,18 @@ pub fn build_player_summary_record() -> Vec<u8> {
     build_player_summary(5_000, 5_000, 1)
 }
 
-/// Kart paketi (22,7) cevabı — `sub_A75A60` handler layout.
+/// Kart paketi (22,7) cevabÄ± â€” `sub_A75A60` handler layout.
 ///
 /// MEASURED from static disassembly of sub_A75A60 (2026-08-24):
 ///   [eax+7]      = card_count (byte): how many cards to display
 ///   [eax+8..]    = card records, each 28 bytes (7 dwords via `rep movsd ecx=7`)
-///   [ebx]        = card entry pointer — null entries are skipped
+///   [ebx]        = card entry pointer â€” null entries are skipped
 ///   [ebx-4..+24] = 7 dwords copied into gameCtx+0x2C+0x3FF8 card list
 ///   Pane: "CardBookPane" looked up via cbf810 with string 0xF86A54
 ///
 /// Per-card record (28 bytes):
 ///   +0x00  slot_id / serial_id (u32)
-///   +0x04  card_id             (u32) — map key for sub_4B5DE0 (must be non-zero!)
+///   +0x04  card_id             (u32) â€” map key for sub_4B5DE0 (must be non-zero!)
 ///   +0x08  player_id           (u32)
 ///   +0x0C  season              (u32)
 ///   +0x10  rarity              (u32)
@@ -815,7 +815,7 @@ pub fn build_card_pack_reveal(club_id: u32) -> Vec<u8> {
     const CARD_RECORD_SIZE: usize = 28; // 7 dwords, rep movsd ecx=7
     const CARD_COUNT: u8 = 11; // standard starter deck size
 
-    // Payload: opcode(4) + pad(3) + count(1) + 11×28 bytes
+    // Payload: opcode(4) + pad(3) + count(1) + 11Ã—28 bytes
     let total = 4 + 3 + 1 + CARD_COUNT as usize * CARD_RECORD_SIZE;
     let mut p = vec![0u8; total];
     p[0..4].copy_from_slice(&scramble_opcode(22, 7).to_le_bytes());
@@ -825,20 +825,20 @@ pub fn build_card_pack_reveal(club_id: u32) -> Vec<u8> {
     // Try to get club-specific cards, fallback to guaranteed hardcoded defaults
     let cards = starter_cards_for_club(club_id);
 
-    // Hardcoded fallback: 11 guaranteed visible cards (Fenerbahçe defaults)
+    // Hardcoded fallback: 11 guaranteed visible cards (FenerbahÃ§e defaults)
     // These card_ids are known to exist in client catalog and render correctly
     let fallback_cards = [
         30136, // GK: Volkan Demirel
-        30143, // DF: Gökhan Gönül
-        30139, // DF: Bekir İrtegün
+        30143, // DF: GÃ¶khan GÃ¶nÃ¼l
+        30139, // DF: Bekir Ä°rtegÃ¼n
         30142, // DF: Fabio Bilica
-        30138, // DF: Gökçek Vederson
-        30149, // MF: Selçuk Şahin
-        30144, // MF: Emre Belözoğlu
+        30138, // DF: GÃ¶kÃ§ek Vederson
+        30149, // MF: SelÃ§uk Åahin
+        30144, // MF: Emre BelÃ¶zoÄŸlu
         30151, // MF: Mehmet Topuz
         30145, // MF: Alex de Souza
-        30153, // FW: Semih Şentürk
-        30152, // FW: Daniel Güiza
+        30153, // FW: Semih ÅentÃ¼rk
+        30152, // FW: Daniel GÃ¼iza
     ];
 
     for i in 0..CARD_COUNT as usize {
@@ -852,7 +852,7 @@ pub fn build_card_pack_reveal(club_id: u32) -> Vec<u8> {
 
         // +0x00  slot / instance serial ID
         p[off..off + 4].copy_from_slice(&((i + 1) as u32).to_le_bytes());
-        // +0x04  card_id — used as key by sub_4B5DE0 at [ebx]
+        // +0x04  card_id â€” used as key by sub_4B5DE0 at [ebx]
         p[off + 4..off + 8].copy_from_slice(&card_id.to_le_bytes());
         // +0x08  player_id
         p[off + 8..off + 12].copy_from_slice(&card_id.to_le_bytes());
@@ -868,16 +868,16 @@ pub fn build_card_pack_reveal(club_id: u32) -> Vec<u8> {
     p
 }
 
-/// Kart envanteri (27,0) cevabı — `sub_A75340` handler layout.
+/// Kart envanteri (27,0) cevabÄ± â€” `sub_A75340` handler layout.
 ///
 /// MEASURED from static disassembly of sub_A75340 (2026-08-24):
 ///   [edi+7]    = record_count (byte)
-///   [edi+8..]  = N × 15-byte slot records (stride 0x0F)
+///   [edi+8..]  = N Ã— 15-byte slot records (stride 0x0F)
 ///   Loop copies:
-///     dword [edi]   → card_id (must > 0)
-///     dword [edi+4] → slot_serial
-///     dword [edi+8] → season
-///     byte  [edi+12] → card_type
+///     dword [edi]   â†’ card_id (must > 0)
+///     dword [edi+4] â†’ slot_serial
+///     dword [edi+8] â†’ season
+///     byte  [edi+12] â†’ card_type
 ///   Inserted into gameCtx+0x2C.0x44EC card list.
 pub fn build_card_inventory(club_id: u32) -> Vec<u8> {
     const SLOT_RECORD_SIZE: usize = 15;
@@ -911,7 +911,7 @@ pub fn build_card_inventory(club_id: u32) -> Vec<u8> {
     p
 }
 
-/// Maç/oda kurulumu (107,0) cevabı — `sub_A867C0` handler layout.
+/// MaÃ§/oda kurulumu (107,0) cevabÄ± â€” `sub_A867C0` handler layout.
 ///
 /// MEASURED from static disassembly of sub_A867C0 (2026-08-24):
 ///   [ecx+9] - 1 = event_type (0..0x67), index table 0xA86AF0
@@ -921,7 +921,7 @@ pub fn build_card_inventory(club_id: u32) -> Vec<u8> {
 ///   Then looks up "GameRoomPane" pane.
 ///
 /// We reply with event_type=1 (match room ready), zeroing all game params.
-/// The client will show GameRoomPane — next step is lobby transition.
+/// The client will show GameRoomPane â€” next step is lobby transition.
 #[allow(dead_code)]
 fn build_game_room_push() -> Vec<u8> {
     let mut p = vec![0u8; 4 + 0x2C];
@@ -948,7 +948,7 @@ fn build_game_room_push() -> Vec<u8> {
     p
 }
 
-/// Kanal/messenger listesi (105,0) cevabı — `sub_A892F0` handler layout.
+/// Kanal/messenger listesi (105,0) cevabÄ± â€” `sub_A892F0` handler layout.
 ///
 /// MEASURED from static disassembly of sub_A892F0 (2026-08-24):
 ///   [esi+6]  = channel_type byte (0,1,2,3)
@@ -961,46 +961,46 @@ fn build_game_room_push() -> Vec<u8> {
 fn build_channel_status() -> Vec<u8> {
     let mut p = vec![0u8; 28];
     p[0..4].copy_from_slice(&scramble_opcode(105, 0).to_le_bytes());
-    // [+6] channel_type = 0 → client skips list processing (cmp cl,bl; je skip)
+    // [+6] channel_type = 0 â†’ client skips list processing (cmp cl,bl; je skip)
     // everything else zero
     p
 }
 
-/// Oyun durumu bayrağı (103,10) cevabı — `sub_A7FFC0` handler layout.
+/// Oyun durumu bayraÄŸÄ± (103,10) cevabÄ± â€” `sub_A7FFC0` handler layout.
 ///
 /// MEASURED from static disassembly of sub_A7FFC0 (2026-08-24):
 ///   [ecx+5]  = game_state byte:
-///     0     → sets gameCtx+0x211E = 0, no sound
-///     7     → plays sound effect + sets flag
+///     0     â†’ sets gameCtx+0x211E = 0, no sound
+///     7     â†’ plays sound effect + sets flag
 ///   reply byte at +5 = 0 (no special state)
 fn build_game_state_reply() -> Vec<u8> {
     let mut p = vec![0u8; 16];
     p[0..4].copy_from_slice(&scramble_opcode(103, 10).to_le_bytes());
-    // [+5] = 0 → no sound, no special state
+    // [+5] = 0 â†’ no sound, no special state
     p
 }
 
-/// Sosyal/arkadaş bilgisi (17,0) cevabı — `sub_A76AC0` handler layout.
+/// Sosyal/arkadaÅŸ bilgisi (17,0) cevabÄ± â€” `sub_A76AC0` handler layout.
 ///
 /// MEASURED from static disassembly of sub_A76AC0 (2026-08-24):
-///   Reads [edi+0xA] and [edi+6] → stores in object [esi+0x9C] and [esi+0xA0]
+///   Reads [edi+0xA] and [edi+6] â†’ stores in object [esi+0x9C] and [esi+0xA0]
 ///   Calls sub_B7A180 (friend online status update)
-///   This is a friend presence notification — send empty status (no friends online).
+///   This is a friend presence notification â€” send empty status (no friends online).
 fn build_social_status_reply() -> Vec<u8> {
     let mut p = vec![0u8; 16];
     p[0..4].copy_from_slice(&scramble_opcode(17, 0).to_le_bytes());
-    // [+6] = 0, [+0xA] = 0 → no friends, empty status
+    // [+6] = 0, [+0xA] = 0 â†’ no friends, empty status
     p
 }
 
 /// Build a (7,0) multi-league records response payload.
 ///
 /// MEASURED client handler sub_A8A990:
-///   reads 5 slots × 582 bytes (stride 0x246) from msg+4
+///   reads 5 slots Ã— 582 bytes (stride 0x246) from msg+4
 ///   appends each non-zero record into the mgr+0xAFC vector (same vector
 ///   that sub_A923F0 uses for starter records)
 ///   sets session+0x2114 |= 8
-///   minimum payload: 4 (opcode) + 5×582 = 2914 bytes
+///   minimum payload: 4 (opcode) + 5Ã—582 = 2914 bytes
 fn build_multi_league_records() -> Vec<u8> {
     let starter = build_starter_league_records();
     let mut p = vec![0u8; 4 + 5 * STARTER_RECORD_SIZE];
@@ -1053,7 +1053,7 @@ async fn send_entry_frame(
 /// own (8,1) request in the post-wizard burst and the post-burst co-send)
 /// re-inserts the SAME (card_id, season) keys, which is what crashes the
 /// client ~0.4 s later at EIP 0x8BD74A. So: first call sends `build_card_batch`
-/// (post-trim), later calls send a minimal ack (count=0, flag=0 → handler runs
+/// (post-trim), later calls send a minimal ack (count=0, flag=0 â†’ handler runs
 /// the flag=0 path but inserts nothing). Env overrides:
 ///   GCS_CARD_BATCH_FULL      always send records (A/B re-introduces the crash)
 ///   GCS_CARD_BATCH_NO_REPLY  always send the minimal ack (even the first one)
@@ -1071,7 +1071,7 @@ async fn send_card_batch(
         let mut p = vec![0u8; 11];
         p[0..4].copy_from_slice(&scramble_opcode(8, 1).to_le_bytes());
         p[4] = 0; // flag = 0
-        p[0x0A] = 0; // count = 0 → no inserts
+        p[0x0A] = 0; // count = 0 â†’ no inserts
         (p, "8-1 card-batch (no re-insert)")
     } else {
         *cards_delivered = true;
@@ -1124,8 +1124,8 @@ async fn handle_anipark_connection(
     // League category selected by the player during team creation wizard.
     // Updated when we receive C2S (5,1) team-selection-confirm.
     // Used by card pack builders to populate the correct card IDs.
-    let mut selected_league_cat: u32 = 7; // default: Süper Lig
-    // The actual club_id selected by the player (e.g. 71301 = Fenerbahçe).
+    let mut selected_league_cat: u32 = 7; // default: SÃ¼per Lig
+    // The actual club_id selected by the player (e.g. 71301 = FenerbahÃ§e).
     // Resolved from league_cat_id + club_idx in C2S (5,1).
     let mut selected_club_id: u32 = 71301;
     // Whether the starter card batch has already been delivered on this socket.
@@ -1258,7 +1258,7 @@ async fn handle_anipark_connection(
                 );
                 response_seq = response_seq.wrapping_add(1);
 
-                // NOTE: (0,3) channel-init REMOVED — capture ctr=2,3,4,5 identity match
+                // NOTE: (0,3) channel-init REMOVED â€” capture ctr=2,3,4,5 identity match
                 setup_sent = true;
 
                 // Direct match bypass check: if GOLEY_DIRECT_MATCH is set, inject
@@ -1444,7 +1444,7 @@ async fn handle_anipark_connection(
                             "Client sent (0, 12) notification"
                         );
                     }
-                    // Client sends (5,0) — this is the "Uygunluk" (name
+                    // Client sends (5,0) â€” this is the "Uygunluk" (name
                     // availability check) button on CreateTeamPane.  The client
                     // uses `sub_A80AA0` which always scrambles to (5,0) for the
                     // first call due to the OR 0x50000 flag dominating the
@@ -1453,31 +1453,31 @@ async fn handle_anipark_connection(
                     // The correct server response is (5,1) status 0 (name
                     // available), handled by `sub_A923F0`:
                     //   msg[0x2C7] = status DWORD:
-                    //     0 = available → copies 704 bytes from msg+4 to
+                    //     0 = available â†’ copies 704 bytes from msg+4 to
                     //         session+0x109, sets session[0x362C] = msg[0xA8],
                     //         processes msg[0x2CC+], looks up "CreateTeamPane",
                     //         calls sub_C18E00 to advance the creation wizard.
-                    //     2 = taken → popup 0x2775
-                    //     0xFE = error → popup 0x2717
-                    //     0xFF = error → popup 0x2718
+                    //     2 = taken â†’ popup 0x2775
+                    //     0xFE = error â†’ popup 0x2717
+                    //     0xFF = error â†’ popup 0x2718
                     //
                     // Response layout (5,1): 715 bytes minimum (0x2CB)
                     //   [0..3]   scrambled (5,1)
-                    //   [4..707] 704 bytes player data (→ session+0x109)
-                    //   [0xA8]   flag byte (→ session[0x362C])
+                    //   [4..707] 704 bytes player data (â†’ session+0x109)
+                    //   [0xA8]   flag byte (â†’ session[0x362C])
                     //   [0x2C7]  status u32 (0 = available)
-                    // Client sends (5,0) — this is either the "Uygunluk" (name
+                    // Client sends (5,0) â€” this is either the "Uygunluk" (name
                     // availability check) button on CreateTeamPane (action 0) or the
                     // final "Evet" (name confirmation click) button (action > 0).
                     //
-                    // MEASURED (IDA `sub_A92590`, verification evidence §12-§15):
+                    // MEASURED (IDA `sub_A92590`, verification evidence Â§12-Â§15):
                     // - Action 0 (Name Check): answered with 714-byte (5, 0) verdict
                     //   packet (selector at +710 = 1). Reaches SetValidName(0), showing
-                    //   "Bu isim kullanılabilir" and enabling the [ İleri ] button.
+                    //   "Bu isim kullanÄ±labilir" and enabling the [ Ä°leri ] button.
                     // - Action > 0 (Evet Confirm): answered with 714-byte (5, 0) commit
                     //   packet (selector at +710 = 0). Copies 704B player block from +6,
                     //   matches guard *(payload + 162) == *(ctx + 8452) (1u32), and invokes
-                    //   sub_C18E00 advancer to transition the wizard to Stage 2 ("Takım Seç")!
+                    //   sub_C18E00 advancer to transition the wizard to Stage 2 ("TakÄ±m SeÃ§")!
                     (5, 0) => {
                         let req = parse_team_name_request(&decrypted);
                         let team_name = if !req.name.is_empty() {
@@ -1517,7 +1517,7 @@ async fn handle_anipark_connection(
                             last_checked_team_name = Some(team_name.clone());
                             // Stage 1: Name availability check ("Uygunluk" button)
                             // sub_A92590 (5,0) with selector = 1:
-                            //   calls SetValidName(0), popup 0x276B "Bu isim kullanılabilir", enables [ İleri ] button!
+                            //   calls SetValidName(0), popup 0x276B "Bu isim kullanÄ±labilir", enables [ Ä°leri ] button!
                             // Buffer layout: exactly 714 bytes (0x2CA)
                             //   [0..4] scrambled (5, 0)
                             //   [162..166] auth_token = 1u32
@@ -1538,12 +1538,12 @@ async fn handle_anipark_connection(
                             )
                             .await?;
                         } else {
-                            // Stage 1 Commit: User pressed [ İleri ] -> [ Evet ]
+                            // Stage 1 Commit: User pressed [ Ä°leri ] -> [ Evet ]
                             // sub_A92590 (5,0) with selector = 0:
                             //   [0..4] scrambled (5, 0)
                             //   [6..710] 704-byte player data block (copied into session+0x109 via qmemcpy)
                             //   [162..166] auth_token = 1u32 (MUST match *(ctx + 8452) or popup 0x272B triggers)
-                            //   [710..714] selector = 0u32 (case 0 calls sub_C18E00 advancer to Stage 2: Takım Seç)
+                            //   [710..714] selector = 0u32 (case 0 calls sub_C18E00 advancer to Stage 2: TakÄ±m SeÃ§)
                             // Total length: EXACTLY 714 bytes (0x2CA)
                             let mut p = vec![0u8; 0x2CA];
                             p[0..4].copy_from_slice(&scramble_opcode(5, 0).to_le_bytes());
@@ -1570,7 +1570,7 @@ async fn handle_anipark_connection(
                             .await?;
 
                             // PUSH STAGE 2 PREREQUISITES IMMEDIATELY:
-                            // The client transitions to Stage 2 (Takım Seç / GrowthSelectFormation / CreateTeamPane)
+                            // The client transitions to Stage 2 (TakÄ±m SeÃ§ / GrowthSelectFormation / CreateTeamPane)
                             // and requires tournament data, multi-league records, league clubs, and the starter
                             // card batch (especially primary club emblem 202933000 to prevent NULL dereference crash
                             // at 0x00C0C4C7):
@@ -1621,14 +1621,14 @@ async fn handle_anipark_connection(
                             .await?;
                         }
                     }
-                    // MEASURED client-side handler for server→client (5,3):
+                    // MEASURED client-side handler for serverâ†’client (5,3):
                     //   sub_A86B60 (opcode 5, sub 3 via jump table 0xA94528[3]):
                     //     lea esi,[ecx+5]; mov ecx,0xB0; rep movsd
                     //   -> copies 704 bytes from payload offset 5 into
                     //      session [[0x12BC9C4]+0x2C]+0x109.
                     //
                     // NOTE: opcode 5 sub 4 is sub_A75110 which copies 5 blocks
-                    // of 255 bytes (1275 total) from msg+5 — a DIFFERENT layout.
+                    // of 255 bytes (1275 total) from msg+5 â€” a DIFFERENT layout.
                     // We send (5,3) here, so 704 bytes is correct.
                     //
                     // The 704-byte layout is NOT fully measured for individual
@@ -1636,7 +1636,7 @@ async fn handle_anipark_connection(
                     (5, 3) => {
                         // C2S (5,3): client uploads 704-byte player data block.
                         // POST-WIZARD: If wizard stages 3-4 completed, the
-                        // client sends a second (5,3) when clicking [ Başla ].
+                        // client sends a second (5,3) when clicking [ BaÅŸla ].
                         // This is the trigger to send (0,1) State Transition OK -> Lobby.
                         if wizard_completed {
                             wizard_completed = false;
@@ -1695,11 +1695,11 @@ async fn handle_anipark_connection(
                             }
                             last_checked_team_name = None;
 
-                            // 1. Echo (5,3) with 704-byte player data block (all zeros name, league index 1 = Süper Lig)
+                            // 1. Echo (5,3) with 704-byte player data block (all zeros name, league index 1 = SÃ¼per Lig)
                             // (indicates to client that account has NO team name yet)
                             let mut p = vec![0u8; 5 + 704];
                             p[0..4].copy_from_slice(&scramble_opcode(5, 3).to_le_bytes());
-                            p[5 + 164] = 1; // 1-based index 1 = Süper Lig
+                            p[5 + 164] = 1; // 1-based index 1 = SÃ¼per Lig
                             send_entry_frame(
                                 &mut stream,
                                 peer_addr,
@@ -1711,25 +1711,25 @@ async fn handle_anipark_connection(
                             )
                             .await?;
 
-                            // Send (0,9) CreateTeamPane with selector = 1 (Stage 1: 'İsim')
+                            // Send (0,9) CreateTeamPane with selector = 1 (Stage 1: 'Ä°sim')
                             // and all zeros so user must type their team name!
                             info!(
                                 event_type = "wizard_create_team_pane",
                                 peer_addr = %peer_addr,
                                 selector = 1,
-                                "Wizard: sending CreateTeamPane (0,9) with selector 1 (Stage 1 'İsim')"
+                                "Wizard: sending CreateTeamPane (0,9) with selector 1 (Stage 1 'Ä°sim')"
                             );
 
                             let mut p_create = vec![0u8; 712];
                             p_create[0..4].copy_from_slice(&scramble_opcode(0, 9).to_le_bytes());
-                            p_create[7] = 1; // Explicitly 1 = Stage 1 'İsim'
-                            p_create[8 + 164] = 1; // Initial selected league index (1 = Süper Lig) -> session + 0x362C
+                            p_create[7] = 1; // Explicitly 1 = Stage 1 'Ä°sim'
+                            p_create[8 + 164] = 1; // Initial selected league index (1 = SÃ¼per Lig) -> session + 0x362C
                             send_entry_frame(
                                 &mut stream,
                                 peer_addr,
                                 &mut response_seq,
                                 &p_create,
-                                "0-9 CreateTeamPane (Stage 1 'İsim')",
+                                "0-9 CreateTeamPane (Stage 1 'Ä°sim')",
                                 0,
                                 9,
                             )
@@ -1741,19 +1741,19 @@ async fn handle_anipark_connection(
                     //
                     // MEASURED from client dump (Capstone disassembly of sub_A923F0):
                     //   Result gate at msg+0x2C7 (u32):
-                    //     0 = SUCCESS → copies 704 bytes from msg+4 → session+0x109,
-                    //          mirrors msg[0xA8] → session+0x362C, appends ONE 582-byte
-                    //          record from msg+0x2CC → session+0xAFC vector via 0x456880,
-                    //          finds "CreateTeamPane", calls sub_C18E00 → advance stage.
+                    //     0 = SUCCESS â†’ copies 704 bytes from msg+4 â†’ session+0x109,
+                    //          mirrors msg[0xA8] â†’ session+0x362C, appends ONE 582-byte
+                    //          record from msg+0x2CC â†’ session+0xAFC vector via 0x456880,
+                    //          finds "CreateTeamPane", calls sub_C18E00 â†’ advance stage.
                     //     2 = popup msgid 10037 (taken)
                     //     0xFE = popup 10007, 0xFF = popup 10008
                     //     anything else = SILENT RETURN (no advance, client hangs)
                     //
                     // CRITICAL minimum: 0x2CC + 582 = 1298 bytes.
-                    // Previous attempt (712 bytes) read garbage at msg+0x2C7 → silent return.
+                    // Previous attempt (712 bytes) read garbage at msg+0x2C7 â†’ silent return.
                     (5, 1) => {
                         // C2S (5,1) payload:
-                        //   decrypted[8]: category_id (byte: 7 = Süper Lig, 3 = La Liga, 4 = Premier, 8 = Serie A, 100 = K-Lig)
+                        //   decrypted[8]: category_id (byte: 7 = SÃ¼per Lig, 3 = La Liga, 4 = Premier, 8 = Serie A, 100 = K-Lig)
                         //   decrypted[11]: club_idx (byte, 0-based index into the category's club array)
                         let league_cat_id = if decrypted.len() >= 9 {
                             decrypted[8] as u32
@@ -1787,7 +1787,7 @@ async fn handle_anipark_connection(
                             "Client confirmed team selection"
                         );
 
-                        // Build full S→C (5,1) response with ALL 5 league categories (582 bytes each).
+                        // Build full Sâ†’C (5,1) response with ALL 5 league categories (582 bytes each).
                         // MEASURED at sub_A8A9BD, sub_A60F53, and sub_A57CB0:
                         //   sub_A60F50 reads [session+0x362c] (which is populated from p[0xA8]),
                         //   subtracts 1, and calls sub_A57cb0(index).
@@ -1810,7 +1810,7 @@ async fn handle_anipark_connection(
                         let mut p = vec![0u8; total];
                         p[0..4].copy_from_slice(&scramble_opcode(5, 1).to_le_bytes());
 
-                        // Player data block at +4 (704 bytes) → session+0x109
+                        // Player data block at +4 (704 bytes) â†’ session+0x109
                         // p[0xA8] = 1-based category index for sub_A60F53 -> sub_A57cb0 lookup
                         p[0xA8] = cat_1based_index;
 
@@ -1840,7 +1840,7 @@ async fn handle_anipark_connection(
                                 event_type = "card_batch_prepush_hold",
                                 peer_addr = %peer_addr,
                                 hold_ms = hold_ms,
-                                "Pre-push probe window — check catalog (probe_rapid_session.py)"
+                                "Pre-push probe window â€” check catalog (probe_rapid_session.py)"
                             );
                             tokio::time::sleep(std::time::Duration::from_millis(hold_ms)).await;
                         }
@@ -1853,7 +1853,7 @@ async fn handle_anipark_connection(
                         // DISABLED ("client alive for RPM read"), which left the
                         // client without starter cards and caused the "ileri"
                         // internet error. Re-enabled 2026-08-27. This is the
-                        // FIRST delivery — send_card_batch arms the dedupe flag
+                        // FIRST delivery â€” send_card_batch arms the dedupe flag
                         // so later (8,1) transmits (client request, co-send) can
                         // never re-insert the same keys and crash the tree.
                         send_card_batch(
@@ -1898,7 +1898,7 @@ async fn handle_anipark_connection(
                         wizard_completed = true;
                     }
                     // C2S (5,4): client requests league clubs data.
-                    // MEASURED: sub_A75110 reads 5×255 bytes from msg+5.
+                    // MEASURED: sub_A75110 reads 5Ã—255 bytes from msg+5.
                     // Wire up our existing builder.
                     (5, 4) => {
                         info!(
@@ -1939,7 +1939,7 @@ async fn handle_anipark_connection(
                         .await?;
                     }
                     // C2S (7,0): client requests multi-league records.
-                    // MEASURED: sub_A8A990 reads 5×582 bytes from msg+4.
+                    // MEASURED: sub_A8A990 reads 5Ã—582 bytes from msg+4.
                     (7, 0) => {
                         info!(
                             event_type = "multi_league_request",
@@ -1949,8 +1949,8 @@ async fn handle_anipark_connection(
                         );
                         // CRITICAL GUARD: sub_A5CB50 populates `session + 0xADC`.
                         // If `session + 0xADC` count > 0 when CreateTeamPane opens,
-                        // CreateTeamPane::OnOpen (0x00C17AD2) forces Stage 2 ("Takım Seç"),
-                        // bypassing Stage 1 ("İsim") completely!
+                        // CreateTeamPane::OnOpen (0x00C17AD2) forces Stage 2 ("TakÄ±m SeÃ§"),
+                        // bypassing Stage 1 ("Ä°sim") completely!
                         // Therefore, before the user commits their name in Stage 1,
                         // we reply with 0 non-zero records (all zeros payload) so that
                         // sub_A5CB50 clears `session + 0xADC` and pushes 0 records.
@@ -1973,7 +1973,7 @@ async fn handle_anipark_connection(
                         )
                         .await?;
                     }
-                    // C2S (7,1): client correlation request — no content parser.
+                    // C2S (7,1): client correlation request â€” no content parser.
                     // Just echo back to release the pending-request node.
                     (7, 1) => {
                         let mut resp = vec![0u8; 16];
@@ -2017,7 +2017,7 @@ async fn handle_anipark_connection(
                             "Client requests card library (8,1)"
                         );
                         // Harmless re-request: the batch already arrived via the
-                        // post-wizard (8,1) push, so just ack it. No hold here — the
+                        // post-wizard (8,1) push, so just ack it. No hold here â€” the
                         // push already populated the tree and the client keeps
                         // running long enough to probe.
                         //
@@ -2043,7 +2043,7 @@ async fn handle_anipark_connection(
                         info!(
                             event_type = "card_opcode_84_request",
                             peer_addr = %peer_addr,
-                            "Client sent (8,4) — sending authentic reply"
+                            "Client sent (8,4) â€” sending authentic reply"
                         );
                         send_entry_frame(
                             &mut stream,
@@ -2061,7 +2061,7 @@ async fn handle_anipark_connection(
                         info!(
                             event_type = "card_opcode_86_request",
                             peer_addr = %peer_addr,
-                            "Client sent (8,6) — sending authentic reply"
+                            "Client sent (8,6) â€” sending authentic reply"
                         );
                         send_entry_frame(
                             &mut stream,
@@ -2157,12 +2157,12 @@ async fn handle_anipark_connection(
                     // C2S (22,7): client requests card pack reveal data after wizard completes.
                     //
                     // MEASURED client handler sub_A75A60 (2026-08-24):
-                    //   [eax+7] = card_count, [eax+8..] = N×28-byte card records
+                    //   [eax+7] = card_count, [eax+8..] = NÃ—28-byte card records
                     //   Populates "CardBookPane" with card entries from gameCtx+0x3FF8 list
                     //   Each 28-byte record: card_id, card_type, player_id, season, rarity,
                     //                        ability, flags (7 dwords, rep movsd ecx=7)
                     //
-                    // THIS IS THE PRIMARY CAUSE OF BLANK CARDS — reply was missing entirely.
+                    // THIS IS THE PRIMARY CAUSE OF BLANK CARDS â€” reply was missing entirely.
                     (22, 7) => {
                         info!(
                             event_type = "card_pack_reveal_request",
@@ -2196,7 +2196,7 @@ async fn handle_anipark_connection(
                     // C2S (27,0): client requests card inventory / slot list after pack open.
                     //
                     // MEASURED client handler sub_A75340 (2026-08-24):
-                    //   [edi+7] = slot_count, [edi+8..] = N×15-byte slot records
+                    //   [edi+7] = slot_count, [edi+8..] = NÃ—15-byte slot records
                     //   Stride 0x0F. Each record: card_id(4), serial(4), season(4), type(1)
                     //   Appended into gameCtx+0x2C.0x44EC card inventory list
                     (27, 0) => {
@@ -2228,10 +2228,10 @@ async fn handle_anipark_connection(
                         )
                         .await?;
 
-                        // The client finishes its card inventory query (27,0) during Stage 3 ("Desteni Aç").
+                        // The client finishes its card inventory query (27,0) during Stage 3 ("Desteni AÃ§").
                         // The wizard UI remains active for the user to click the starter pack (OnPackOpen),
-                        // reveal the starter cards, and advance to Stage 4 ("Başla").
-                        // Once the user clicks "Başla", the client sends (5,3) which triggers the proper
+                        // reveal the starter cards, and advance to Stage 4 ("BaÅŸla").
+                        // Once the user clicks "BaÅŸla", the client sends (5,3) which triggers the proper
                         // (0,1) state transition and (107,0) match room push.
                         if std::env::var_os("GCS_TRANSITION_AFTER_BURST").is_some() {
                             let p_state = build_state_transition_ok();
@@ -2264,12 +2264,12 @@ async fn handle_anipark_connection(
                     //   [ecx+9]-1 = event_type (index into 0xA86AF0 table, 0..0x67)
                     //   Branch 0: reads 8 dwords from [ecx+0x0C..0x2C] into gameCtx match params
                     //   Then opens "GameRoomPane" UI pane.
-                    //   sub=0 guard: `test al, al; jne noop` → only sub=0 is active.
+                    //   sub=0 guard: `test al, al; jne noop` â†’ only sub=0 is active.
                     (107, 0) => {
                         info!(
                             event_type = "game_room_push_request",
                             peer_addr = %peer_addr,
-                            "Client requests game room push — sending PKT_46_MATCH_ROOM"
+                            "Client requests game room push â€” sending PKT_46_MATCH_ROOM"
                         );
                         send_entry_frame(
                             &mut stream,
@@ -2287,7 +2287,7 @@ async fn handle_anipark_connection(
                         info!(
                             event_type = "channel_status_request",
                             peer_addr = %peer_addr,
-                            "Client requests channel status — sending authentic channel frame"
+                            "Client requests channel status â€” sending authentic channel frame"
                         );
                         send_entry_frame(
                             &mut stream,
@@ -2304,7 +2304,7 @@ async fn handle_anipark_connection(
                     //
                     // MEASURED client handler sub_A7FFC0 (2026-08-24):
                     //   [ecx+5] = game_state byte. 0 = no-op, 7 = play sound.
-                    //   Reply with byte=0 → no sound triggered.
+                    //   Reply with byte=0 â†’ no sound triggered.
                     (103, 10) => {
                         info!(
                             event_type = "game_state_notify",
@@ -2326,10 +2326,10 @@ async fn handle_anipark_connection(
                     // C2S (17,0): client queries friend / social presence status.
                     //
                     // MEASURED client handler sub_A76AC0 (2026-08-24):
-                    //   Reads [edi+0xA] and [edi+6] → object [esi+0x9C] and [esi+0xA0]
+                    //   Reads [edi+0xA] and [edi+6] â†’ object [esi+0x9C] and [esi+0xA0]
                     //   Calls sub_B7A180 (friend online-status update)
-                    //   sub=0 guard: `test edi,edi; je noop` → only fires if session != null.
-                    //   Reply with empty status → no friends online.
+                    //   sub=0 guard: `test edi,edi; je noop` â†’ only fires if session != null.
+                    //   Reply with empty status â†’ no friends online.
                     (17, 0) => {
                         info!(
                             event_type = "social_status_request",
@@ -2348,7 +2348,7 @@ async fn handle_anipark_connection(
                         )
                         .await?;
                     }
-                    // C2S (0,5): P2P peer endpoint retransmit — client repeats every 5s
+                    // C2S (0,5): P2P peer endpoint retransmit â€” client repeats every 5s
                     // until server acknowledges. Measured in captureB ACK_PLAIN (19 bytes wire):
                     // Opcode (0,5), 3 bytes pad, 4 bytes IP (127.0.0.1), 2 bytes Port (2271).
                     (0, 5) => {
@@ -2685,7 +2685,7 @@ mod tests {
         }
     }
 
-    /// (22,7) card pack reveal — MEASURED sub_A75A60 layout (2026-08-24)
+    /// (22,7) card pack reveal â€” MEASURED sub_A75A60 layout (2026-08-24)
     #[test]
     fn card_pack_reveal_has_correct_layout() {
         const CARD_RECORD: usize = 28;
@@ -2694,7 +2694,7 @@ mod tests {
         for cat_id in [3u32, 4, 7, 8, 100] {
             let p = build_card_pack_reveal(cat_id);
 
-            // Minimum size: opcode(4) + pad(3) + count(1) + 11×28
+            // Minimum size: opcode(4) + pad(3) + count(1) + 11Ã—28
             assert_eq!(p.len(), 4 + 3 + 1 + N * CARD_RECORD);
 
             // card_count byte at offset 7
@@ -2720,7 +2720,7 @@ mod tests {
         }
     }
 
-    /// (27,0) card inventory — MEASURED sub_A75340 layout (2026-08-24)
+    /// (27,0) card inventory â€” MEASURED sub_A75340 layout (2026-08-24)
     #[test]
     fn card_inventory_has_correct_layout() {
         const SLOT_SIZE: usize = 15;
@@ -2729,7 +2729,7 @@ mod tests {
         for cat_id in [3u32, 4, 7, 8, 100] {
             let p = build_card_inventory(cat_id);
 
-            // Minimum size: opcode(4) + pad(3) + count(1) + 16×15 = 248
+            // Minimum size: opcode(4) + pad(3) + count(1) + 16Ã—15 = 248
             assert_eq!(p.len(), 4 + 3 + 1 + N * SLOT_SIZE);
 
             // record_count at offset 7
@@ -2749,7 +2749,7 @@ mod tests {
         }
     }
 
-    /// (107,0) game room push — MEASURED sub_A867C0 layout (2026-08-24)
+    /// (107,0) game room push â€” MEASURED sub_A867C0 layout (2026-08-24)
     #[test]
     fn game_room_push_has_correct_layout() {
         let p = build_game_room_push();
@@ -2762,19 +2762,19 @@ mod tests {
         assert_eq!((m, s), (107, 0));
     }
 
-    /// (105,0) channel status — MEASURED sub_A892F0 layout (2026-08-24)
+    /// (105,0) channel status â€” MEASURED sub_A892F0 layout (2026-08-24)
     #[test]
     fn channel_status_has_correct_layout() {
         let p = build_channel_status();
         assert_eq!(p.len(), 28);
-        // channel_type at offset 6 = 0 → client skips list iteration
+        // channel_type at offset 6 = 0 â†’ client skips list iteration
         assert_eq!(p[6], 0);
         let op = u32::from_le_bytes([p[0], p[1], p[2], p[3]]);
         let (m, s) = descramble_opcode(op);
         assert_eq!((m, s), (105, 0));
     }
 
-    /// (103,10) game state — MEASURED sub_A7FFC0 layout (2026-08-24)
+    /// (103,10) game state â€” MEASURED sub_A7FFC0 layout (2026-08-24)
     #[test]
     fn game_state_reply_has_correct_layout() {
         let p = build_game_state_reply();
@@ -2785,7 +2785,7 @@ mod tests {
         assert_eq!((m, s), (103, 10));
     }
 
-    /// (17,0) social status — MEASURED sub_A76AC0 layout (2026-08-24)
+    /// (17,0) social status â€” MEASURED sub_A76AC0 layout (2026-08-24)
     #[test]
     fn social_status_reply_has_correct_layout() {
         let p = build_social_status_reply();
@@ -2795,7 +2795,7 @@ mod tests {
         assert_eq!((m, s), (17, 0));
     }
 
-    /// (0,1) State Transition OK — MEASURED sub_A90670 layout
+    /// (0,1) State Transition OK â€” MEASURED sub_A90670 layout
     #[test]
     fn state_transition_ok_has_correct_layout() {
         let p = build_state_transition_ok();
@@ -2807,7 +2807,7 @@ mod tests {
         assert_eq!((m, s), (0, 1));
     }
 
-    /// (8,1) card batch minimal ack (deduplication) — flag=0, count=0
+    /// (8,1) card batch minimal ack (deduplication) â€” flag=0, count=0
     #[test]
     fn card_batch_dedup_ack_has_correct_layout() {
         let mut p = vec![0u8; 11];
@@ -2858,7 +2858,7 @@ mod tests {
     // NEW TESTS FOR THE 9 ENTRY SERVER FIXES (2026-11-18)
     // ========================================================================
 
-    /// Issue 1: (5,0) name check vs commit — 714-byte packets with correct selector
+    /// Issue 1: (5,0) name check vs commit â€” 714-byte packets with correct selector
     /// Selector at +0x2C6 (710): 1 = name check ("Uygunluk"), 0 = commit ("Evet")
     #[test]
     fn issue1_5_0_name_check_vs_commit_packet_layout() {
@@ -2894,7 +2894,7 @@ mod tests {
         }
     }
 
-    /// Issue 2: (5,0) guard — auth_token at +162 MUST match ctx+8452 (both 1u32)
+    /// Issue 2: (5,0) guard â€” auth_token at +162 MUST match ctx+8452 (both 1u32)
     #[test]
     fn issue2_5_0_auth_token_guard_at_offset_162() {
         // Both name check and commit packets must have auth_token = 1 at offset 162
@@ -2909,7 +2909,7 @@ mod tests {
         assert_eq!(162, 0xA2, "Offset 162 is 0xA2 in hex");
     }
 
-    /// Issue 3: (5,0) commit — 704-byte player block at +6 copied to session+0x109
+    /// Issue 3: (5,0) commit â€” 704-byte player block at +6 copied to session+0x109
     /// Note: auth_token at packet offset 162 (player_block offset 156) is written AFTER the player block copy
     #[test]
     fn issue3_5_0_commit_player_block_at_offset_6() {
@@ -2943,17 +2943,17 @@ mod tests {
         assert_eq!(auth_token, 1, "auth_token at packet offset 162 must be 1");
     }
 
-    /// Issue 4: (5,1) team selection — 1-based category index at +0xA8, status 0 at +0x2C7, 5×582 records at +0x2CC
+    /// Issue 4: (5,1) team selection â€” 1-based category index at +0xA8, status 0 at +0x2C7, 5Ã—582 records at +0x2CC
     #[test]
     fn issue4_5_1_team_selection_packet_layout() {
         let starter_records = build_starter_league_records();
         assert_eq!(starter_records.len(), 5 * STARTER_RECORD_SIZE);
         assert_eq!(STARTER_RECORD_SIZE, 582);
 
-        // Simulate client selecting category 7 (Süper Lig) which is index 0 in LEAGUE_CATEGORIES
+        // Simulate client selecting category 7 (SÃ¼per Lig) which is index 0 in LEAGUE_CATEGORIES
         // The 1-based index should be 1
         let _league_cat_id = 7u32;
-        let cat_1based_index: u8 = 1; // Süper Lig is first in LEAGUE_CATEGORIES
+        let cat_1based_index: u8 = 1; // SÃ¼per Lig is first in LEAGUE_CATEGORIES
 
         let total = 0x2CC + starter_records.len();
         let mut p = vec![0u8; total];
@@ -2961,13 +2961,13 @@ mod tests {
 
         // 1-based category index at +0xA8 (for sub_A60F53 -> sub_A57cb0 lookup)
         p[0xA8] = cat_1based_index;
-        assert_eq!(p[0xA8], 1, "1-based category index at offset 0xA8 must be 1 for Süper Lig");
+        assert_eq!(p[0xA8], 1, "1-based category index at offset 0xA8 must be 1 for SÃ¼per Lig");
 
         // Status at +0x2C7 = 0 (success)
         p[0x2C7] = 0;
         assert_eq!(p[0x2C7], 0, "Status at offset 0x2C7 must be 0 (success)");
 
-        // All 5 league/team starter records at +0x2CC (5 × 582 = 2910 bytes)
+        // All 5 league/team starter records at +0x2CC (5 Ã— 582 = 2910 bytes)
         p[0x2CC..0x2CC + starter_records.len()].copy_from_slice(&starter_records);
 
         // Verify total size
@@ -2998,7 +2998,7 @@ mod tests {
         }
     }
 
-    /// Issue 5: (5,3) post-wizard — echo with final player block, then (0,1) state transition, then (107,0) match room
+    /// Issue 5: (5,3) post-wizard â€” echo with final player block, then (0,1) state transition, then (107,0) match room
     #[test]
     fn issue5_5_3_post_wizard_sequence() {
         let team_name = "GoleyKaptan";
@@ -3035,7 +3035,7 @@ mod tests {
         assert_eq!((m, s), (107, 0), "Opcode must decode to (107,0)");
     }
 
-    /// Issue 6: Card batch (8,1) dedupe — FIRST delivery only, later requests get count=0 ack
+    /// Issue 6: Card batch (8,1) dedupe â€” FIRST delivery only, later requests get count=0 ack
     #[test]
     fn issue6_8_1_card_batch_deduplication_logic() {
         // Full batch (first delivery)
@@ -3048,7 +3048,7 @@ mod tests {
         let mut minimal_ack = vec![0u8; 11];
         minimal_ack[0..4].copy_from_slice(&scramble_opcode(8, 1).to_le_bytes());
         minimal_ack[4] = 0; // flag = 0
-        minimal_ack[0x0A] = 0; // count = 0 → no inserts
+        minimal_ack[0x0A] = 0; // count = 0 â†’ no inserts
 
         assert_eq!(minimal_ack.len(), 11, "Minimal ack must be exactly 11 bytes");
         assert_eq!(minimal_ack[0x0A], 0, "Count must be 0 for deduplication ack");
@@ -3067,7 +3067,7 @@ mod tests {
     /// Issue 7: Emblem card (202933000) MUST be first in batch to prevent NULL deref at 0x00C0C4C7
     #[test]
     fn issue7_emblem_card_first_in_batch() {
-        let club_id = 71301; // Fenerbahçe
+        let club_id = 71301; // FenerbahÃ§e
         let batch = build_card_batch(club_id);
 
         // First record starts at offset 0x0B (after opcode(4) + flag(1) + pad(5) + count(1))
@@ -3105,16 +3105,16 @@ mod tests {
         assert_eq!(second_card_data_id, 302_933_001, "Second card_data_id must be 302933001 (Type 3 Manager CDD)");
     }
 
-    /// Issue 8: Multi-league (7,0) guard — empty before name commit, full after
+    /// Issue 8: Multi-league (7,0) guard â€” empty before name commit, full after
     #[test]
     fn issue8_7_0_multi_league_guard_empty_before_commit() {
         let starter_records = build_starter_league_records();
         assert_eq!(starter_records.len(), 5 * STARTER_RECORD_SIZE);
 
-        // BEFORE name commit (last_checked_team_name is None) → send EMPTY records
+        // BEFORE name commit (last_checked_team_name is None) â†’ send EMPTY records
         let mut empty_p = vec![0u8; 4 + 5 * STARTER_RECORD_SIZE];
         empty_p[0..4].copy_from_slice(&scramble_opcode(7, 0).to_le_bytes());
-        // Rest is all zeros — 0 non-zero records
+        // Rest is all zeros â€” 0 non-zero records
 
         assert_eq!(empty_p.len(), 4 + 5 * 582);
         // Verify all record slots are zero (no active leagues)
@@ -3125,7 +3125,7 @@ mod tests {
             assert_eq!(cat_id, 0, "Before commit: category ID at record {} must be 0", i);
         }
 
-        // AFTER name commit (last_checked_team_name is Some) → send FULL records
+        // AFTER name commit (last_checked_team_name is Some) â†’ send FULL records
         let mut full_p = vec![0u8; 4 + 5 * STARTER_RECORD_SIZE];
         full_p[0..4].copy_from_slice(&scramble_opcode(7, 0).to_le_bytes());
         full_p[4..4 + starter_records.len()].copy_from_slice(&starter_records);
@@ -3148,7 +3148,7 @@ mod tests {
         }
     }
 
-    /// Issue 9: (0,6) channel select — 16-packet burst including PKT_31..PKT_46
+    /// Issue 9: (0,6) channel select â€” 16-packet burst including PKT_31..PKT_46
     /// Note: PKT_* constants in lobby_burst_data.rs are TRUNCATED in source (only first ~41 bytes shown).
     /// Full frames are ~1200+ bytes. PKT_32 is special (card batch, built dynamically).
     /// We verify the constants exist and the burst sequence opcodes are correct.
@@ -3211,7 +3211,7 @@ mod tests {
             (107, 0), // PKT_46
         ];
 
-        for (i, (pkt, expected_main, expected_sub, label)) in packets.iter().enumerate() {
+        for (i, (_pkt, expected_main, expected_sub, label)) in packets.iter().enumerate() {
             let (exp_main, exp_sub) = expected_sequence[i];
             assert_eq!(*expected_main, exp_main, "{}: expected main={}, got {}", label, exp_main, expected_main);
             assert_eq!(*expected_sub, exp_sub, "{}: expected sub={}, got {}", label, exp_sub, expected_sub);
