@@ -363,10 +363,10 @@ pub static PACK_DEFINITIONS: &[PackDefinition] = &[
     PackDefinition { sku: "TCP00021", pack_id: 5,  name_tr: "Tam Paket (20)", price_gold: 80_000, price_joypara: 0, card_count: 20, min_grade: 0 },
     PackDefinition { sku: "TCP00041", pack_id: 31, name_tr: "Tam Paket (40)", price_gold: 250_000, price_joypara: 0, card_count: 40, min_grade: 0 },
 
-    // AltÃƒâ€Ã‚Â±n Tam Paketler
-    PackDefinition { sku: "TCP00012", pack_id: 30, name_tr: "AltÃƒâ€Ã‚Â±n Tam Paket (10)", price_gold: 180_000, price_joypara: 0, card_count: 10, min_grade: 2 },
-    PackDefinition { sku: "TCP00022", pack_id: 29, name_tr: "AltÃƒâ€Ã‚Â±n Tam Paket (20)", price_gold: 300_000, price_joypara: 0, card_count: 20, min_grade: 2 },
-    PackDefinition { sku: "TCP00042", pack_id: 28, name_tr: "AltÃƒâ€Ã‚Â±n Tam Paket (40)", price_gold: 500_000, price_joypara: 0, card_count: 40, min_grade: 2 },
+    // AltÃƒÆ’Ã¢â‚¬ÂÃƒâ€šÃ‚Â±n Tam Paketler
+    PackDefinition { sku: "TCP00012", pack_id: 30, name_tr: "AltÃƒÆ’Ã¢â‚¬ÂÃƒâ€šÃ‚Â±n Tam Paket (10)", price_gold: 180_000, price_joypara: 0, card_count: 10, min_grade: 2 },
+    PackDefinition { sku: "TCP00022", pack_id: 29, name_tr: "AltÃƒÆ’Ã¢â‚¬ÂÃƒâ€šÃ‚Â±n Tam Paket (20)", price_gold: 300_000, price_joypara: 0, card_count: 20, min_grade: 2 },
+    PackDefinition { sku: "TCP00042", pack_id: 28, name_tr: "AltÃƒÆ’Ã¢â‚¬ÂÃƒâ€šÃ‚Â±n Tam Paket (40)", price_gold: 500_000, price_joypara: 0, card_count: 40, min_grade: 2 },
 
     // Bronz Tam Paketler
     PackDefinition { sku: "TCP00010", pack_id: 36, name_tr: "Bronz Tam Paket (10)", price_gold: 40_000, price_joypara: 0, card_count: 10, min_grade: 0 },
@@ -388,10 +388,10 @@ pub static PACK_DEFINITIONS: &[PackDefinition] = &[
     PackDefinition { sku: "PCP90010", pack_id: 12, name_tr: "Premium Oyuncu Paketi (10)", price_gold: 0, price_joypara: 9_900, card_count: 10, min_grade: 3 },
     PackDefinition { sku: "TCP90030", pack_id: 37, name_tr: "Premium Tam Paket (30)", price_gold: 0, price_joypara: 19_800, card_count: 30, min_grade: 3 },
 
-    // Ender & ÃƒÆ’Ã¢â‚¬â€œzel Paketler
+    // Ender & ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“zel Paketler
     PackDefinition { sku: "RAR00325", pack_id: 872, name_tr: "Ender Oyuncu Paketi (5)", price_gold: 50_000, price_joypara: 0, card_count: 5, min_grade: 2 },
     PackDefinition { sku: "RAR00326", pack_id: 873, name_tr: "Ender Oyuncu Paketi (3)", price_gold: 30_000, price_joypara: 0, card_count: 3, min_grade: 2 },
-    PackDefinition { sku: "SPE00100", pack_id: 904, name_tr: "ÃƒÆ’Ã¢â‚¬â€œzel Oyuncu Paketi (1)", price_gold: 15_000, price_joypara: 0, card_count: 1, min_grade: 1 },
+    PackDefinition { sku: "SPE00100", pack_id: 904, name_tr: "ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“zel Oyuncu Paketi (1)", price_gold: 15_000, price_joypara: 0, card_count: 1, min_grade: 1 },
 ];
 
 pub static DEFAULT_PACK: PackDefinition = PackDefinition {
@@ -686,4 +686,34 @@ mod hydro_shop_catalog_tests {
             assert!(p.pack_id > 0);
         }
     }
+}
+/// Error returned when a player cannot afford a pack purchase.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PurchaseError {
+    InsufficientGold { required: u32, available: u32 },
+    InsufficientJoyPara { required: u32, available: u32 },
+}
+
+/// Validates and deducts Gold/JoyPara for pack, returning generated card drops on success.
+pub fn try_purchase_pack(
+    pack: &PackDefinition,
+    gold: &mut u32,
+    joypara: &mut u32,
+    seed: u64,
+) -> Result<Vec<u32>, PurchaseError> {
+    if *gold < pack.price_gold {
+        return Err(PurchaseError::InsufficientGold {
+            required: pack.price_gold,
+            available: *gold,
+        });
+    }
+    if *joypara < pack.price_joypara {
+        return Err(PurchaseError::InsufficientJoyPara {
+            required: pack.price_joypara,
+            available: *joypara,
+        });
+    }
+    *gold -= pack.price_gold;
+    *joypara -= pack.price_joypara;
+    Ok(generate_pack_drop(pack, seed))
 }
