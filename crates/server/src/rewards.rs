@@ -116,3 +116,17 @@ pub fn apply_match_rewards_to_balance(
     *exp = new_exp;
     rewards
 }
+#[cfg(test)]
+mod balance_update_tests {
+    use super::*;
+
+    #[test]
+    fn apply_match_rewards_to_balance_updates_currencies_and_levels_up() {
+        let (mut gold, mut jp, mut level, mut exp) = (1000, 5, 1, 700);
+        let r = apply_match_rewards_to_balance(&mut gold, &mut jp, &mut level, &mut exp, MatchOutcome::Win, false, 2);
+        assert_eq!(gold, 1000 + r.gold);
+        assert_eq!(jp, 5 + r.joypara);
+        assert_eq!(level, 2);
+        assert_eq!(exp, 200);
+    }
+}
