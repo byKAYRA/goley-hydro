@@ -363,10 +363,10 @@ pub static PACK_DEFINITIONS: &[PackDefinition] = &[
     PackDefinition { sku: "TCP00021", pack_id: 5,  name_tr: "Tam Paket (20)", price_gold: 80_000, price_joypara: 0, card_count: 20, min_grade: 0 },
     PackDefinition { sku: "TCP00041", pack_id: 31, name_tr: "Tam Paket (40)", price_gold: 250_000, price_joypara: 0, card_count: 40, min_grade: 0 },
 
-    // AltÃƒÆ’Ã¢â‚¬ÂÃƒâ€šÃ‚Â±n Tam Paketler
-    PackDefinition { sku: "TCP00012", pack_id: 30, name_tr: "AltÃƒÆ’Ã¢â‚¬ÂÃƒâ€šÃ‚Â±n Tam Paket (10)", price_gold: 180_000, price_joypara: 0, card_count: 10, min_grade: 2 },
-    PackDefinition { sku: "TCP00022", pack_id: 29, name_tr: "AltÃƒÆ’Ã¢â‚¬ÂÃƒâ€šÃ‚Â±n Tam Paket (20)", price_gold: 300_000, price_joypara: 0, card_count: 20, min_grade: 2 },
-    PackDefinition { sku: "TCP00042", pack_id: 28, name_tr: "AltÃƒÆ’Ã¢â‚¬ÂÃƒâ€šÃ‚Â±n Tam Paket (40)", price_gold: 500_000, price_joypara: 0, card_count: 40, min_grade: 2 },
+    // AltÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±n Tam Paketler
+    PackDefinition { sku: "TCP00012", pack_id: 30, name_tr: "AltÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±n Tam Paket (10)", price_gold: 180_000, price_joypara: 0, card_count: 10, min_grade: 2 },
+    PackDefinition { sku: "TCP00022", pack_id: 29, name_tr: "AltÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±n Tam Paket (20)", price_gold: 300_000, price_joypara: 0, card_count: 20, min_grade: 2 },
+    PackDefinition { sku: "TCP00042", pack_id: 28, name_tr: "AltÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±n Tam Paket (40)", price_gold: 500_000, price_joypara: 0, card_count: 40, min_grade: 2 },
 
     // Bronz Tam Paketler
     PackDefinition { sku: "TCP00010", pack_id: 36, name_tr: "Bronz Tam Paket (10)", price_gold: 40_000, price_joypara: 0, card_count: 10, min_grade: 0 },
@@ -388,10 +388,10 @@ pub static PACK_DEFINITIONS: &[PackDefinition] = &[
     PackDefinition { sku: "PCP90010", pack_id: 12, name_tr: "Premium Oyuncu Paketi (10)", price_gold: 0, price_joypara: 9_900, card_count: 10, min_grade: 3 },
     PackDefinition { sku: "TCP90030", pack_id: 37, name_tr: "Premium Tam Paket (30)", price_gold: 0, price_joypara: 19_800, card_count: 30, min_grade: 3 },
 
-    // Ender & ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“zel Paketler
+    // Ender & ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œzel Paketler
     PackDefinition { sku: "RAR00325", pack_id: 872, name_tr: "Ender Oyuncu Paketi (5)", price_gold: 50_000, price_joypara: 0, card_count: 5, min_grade: 2 },
     PackDefinition { sku: "RAR00326", pack_id: 873, name_tr: "Ender Oyuncu Paketi (3)", price_gold: 30_000, price_joypara: 0, card_count: 3, min_grade: 2 },
-    PackDefinition { sku: "SPE00100", pack_id: 904, name_tr: "ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“zel Oyuncu Paketi (1)", price_gold: 15_000, price_joypara: 0, card_count: 1, min_grade: 1 },
+    PackDefinition { sku: "SPE00100", pack_id: 904, name_tr: "ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œzel Oyuncu Paketi (1)", price_gold: 15_000, price_joypara: 0, card_count: 1, min_grade: 1 },
 ];
 
 pub static DEFAULT_PACK: PackDefinition = PackDefinition {
@@ -716,4 +716,28 @@ pub fn try_purchase_pack(
     *gold -= pack.price_gold;
     *joypara -= pack.price_joypara;
     Ok(generate_pack_drop(pack, seed))
+}
+#[cfg(test)]
+mod hydro_shop_purchase_tests {
+    use super::*;
+
+    #[test]
+    fn try_purchase_pack_rejects_insufficient_gold() {
+        let pack = find_pack("TCP00051", 0);
+        let mut gold = 100;
+        let mut jp = 0;
+        let err = try_purchase_pack(pack, &mut gold, &mut jp, 7).unwrap_err();
+        assert_eq!(err, PurchaseError::InsufficientGold { required: pack.price_gold, available: 100 });
+        assert_eq!(gold, 100);
+    }
+
+    #[test]
+    fn try_purchase_pack_deducts_balance_and_returns_cards() {
+        let pack = find_pack("TCP00051", 0);
+        let mut gold = pack.price_gold + 500;
+        let mut jp = pack.price_joypara;
+        let cards = try_purchase_pack(pack, &mut gold, &mut jp, 99).unwrap();
+        assert_eq!(gold, 500);
+        assert_eq!(cards.len(), pack.card_count);
+    }
 }
