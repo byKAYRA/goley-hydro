@@ -1,4 +1,4 @@
-﻿
+
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -8,6 +8,7 @@ use anyhow::{Context, Result};
 use serde_json::Value;
 
 #[derive(Debug, Clone, Eq, PartialEq)]
+/// Parsed wait-object observation record.
 pub struct WaitRecord {
     
     pub operation: String,
@@ -24,6 +25,7 @@ pub struct WaitRecord {
 }
 
 #[derive(Debug, Clone, Eq, PartialEq)]
+/// Aggregated wait-object summary.
 pub struct WaitSummary {
     
     pub operation: String,
