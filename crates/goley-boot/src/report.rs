@@ -102,7 +102,7 @@ impl CaptureReport {
             ));
         }
         if self.summaries.is_empty() {
-            output.push_str("| no | â€” | â€” | â€” | 0 | no observations |\n");
+            output.push_str("| no | Ã¢â‚¬â€ | Ã¢â‚¬â€ | Ã¢â‚¬â€ | 0 | no observations |\n");
         }
         output.push_str("\n## Termination observations\n\n");
         output.push_str("| API | Status | Caller | Count |\n");
@@ -117,7 +117,7 @@ impl CaptureReport {
             ));
         }
         if self.termination_summaries.is_empty() {
-            output.push_str("| â€” | â€” | â€” | 0 |\n");
+            output.push_str("| Ã¢â‚¬â€ | Ã¢â‚¬â€ | Ã¢â‚¬â€ | 0 |\n");
         }
         output
     }
@@ -560,4 +560,22 @@ fn escape_cell(value: &str) -> String {
         .replace(['\r', '\n'], " ")
         .trim()
         .to_owned()
+}
+
+#[cfg(test)]
+mod hydro_report_markdown_tests {
+    use super::*;
+
+    #[test]
+    fn empty_capture_report_renders_markdown_header() {
+        let rep = CaptureReport {
+            parsed_records: 0,
+            ignored_lines: 0,
+            summaries: vec![],
+            termination_summaries: vec![],
+        };
+        let md = rep.to_markdown();
+        assert!(md.contains("Goley startup wait-object report"));
+        assert!(md.contains("Parsed records: 0"));
+    }
 }
