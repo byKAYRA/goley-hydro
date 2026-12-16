@@ -1,0 +1,235 @@
+{
+  "analysis_date": "2026-11-18",
+  "target": "Goley BinaryTr.bin (unpacked dump at 0x00400000)",
+  "sha256": "c136e751905fbe60cf27a71d7d05fbde7c0428484d577f3a0a56766c839efcfa",
+  "dump_sha256": "8d3b4dbe2b219856ed273f33551d097ad869214549dc8d8f002f4f0d34ccfbfc",
+  "specifications": {
+    "aniPark_frame": {
+      "description": "AniPark custom TCP framing (ports 8000, 2270, 2271)",
+      "structure": [
+        {"offset": 0, "size": 1, "name": "magic", "value": "0x32", "note": "cmp byte ptr [eax], 0x32 at 0x00A694B0; packets without 0x32 silently dropped"},
+        {"offset": 1, "size": 2, "name": "payload_length", "type": "u16_le"},
+        {"offset": 3, "size": 1, "name": "sequence", "type": "u8"},
+        {"offset": 4, "size": "variable", "name": "payload", "note": "XOR encrypted with dynamic session key; dummy padding bytes added based on length parity"}
+      ],
+      "opcode_scrambling": {
+        "formula": "(main << 16) | sub) * 0xA7F0753B",
+        "functions": ["scramble_opcode(main, sub)", "descramble_opcode(dword)"]
+      }
+    },
+    "packet_5_0_name_check": {
+      "opcode": {"main": 5, "sub": 0},
+      "handler": "sub_A923F0 (0x00A923F0)",
+      "size": 714,
+      "description": "Team name availability check (Stage 1 of Entry Wizard)",
+      "selector_offset": 710,
+      "structure": [
+        {"offset": 0, "size": 4, "name": "team_name_length", "type": "u32"},
+        {"offset": 4, "size": 64, "name": "team_name", "type": "char[64]", "encoding": "UTF-8"},
+        {"offset": 68, "size": 640, "name": "padding_reserved", "type": "bytes"},
+        {"offset": 708, "size": 2, "name": "checksum", "type": "u16"},
+        {"offset": 710, "size": 1, "name": "selector", "type": "u8", "values": {"0": "check_availability", "1": "reserved", "2": "commit_name"}},
+        {"offset": 711, "size": 3, "name": "padding", "type": "bytes"}
+      ],
+      "response": "(0, 11) - name valid/available"
+    },
+    "packet_5_0_name_commit": {
+      "opcode": {"main": 5, "sub": 0},
+      "handler": "sub_A92590 (0x00A92590)",
+      "size": 714,
+      "description": "Team name commit (Stage 1 completion)",
+      "selector_offset": 710,
+      "structure": [
+        {"offset": 0, "size": 4, "name": "team_name_length", "type": "u32"},
+        {"offset": 4, "size": 64, "name": "team_name", "type": "char[64]", "encoding": "UTF-8"},
+        {"offset": 68, "size": 640, "name": "padding_reserved", "type": "bytes"},
+        {"offset": 708, "size": 2, "name": "checksum", "type": "u16"},
+        {"offset": 710, "size": 1, "name": "selector", "type": "u8", "value": 2, "meaning": "commit_name"},
+        {"offset": 711, "size": 3, "name": "padding", "type": "bytes"}
+      ],
+      "response": "(5, 1) success + (8, 1) starter card pool"
+    },
+    "packet_22_7_card_pack_reveal": {
+      "opcode": {"main": 22, "sub": 7},
+      "handler": "sub_A75A60 (0x00A75A60)",
+      "description": "Card pack reveal animation (Stage 3 of Entry Wizard) - 11 club players",
+      "record_structure": {
+        "size": 28,
+        "count": 11,
+        "total_payload": 308,
+        "fields": [
+          {"offset": 0, "size": 4, "name": "card_data_id", "type": "u32", "note": "Looked up in Card Catalog RB-Tree at [root+0x20]+0x2BC via sub_476C40"},
+          {"offset": 4, "size": 4, "name": "card_id", "type": "u32"},
+          {"offset": 8, "size": 4, "name": "season", "type": "u32"},
+          {"offset": 12, "size": 4, "name": "level", "type": "u32"},
+          {"offset": 16, "size": 4, "name": "experience", "type": "u32"},
+          {"offset": 20, "size": 4, "name": "rarity", "type": "u32"},
+          {"offset": 24, "size": 4, "name": "flags", "type": "u32"}
+        ]
+      },
+      "code_evidence": "b9 07 00 00 00 (ecx=7) + f3 a5 (rep movsd) = 7 dwords = 28 bytes per record"
+    },
+    "packet_27_0_inventory": {
+      "opcode": {"main": 27, "sub": 0},
+      "handler": "sub_A75340 (0x00A75340)",
+      "description": "Inventory/roster registration (16 players: 11 starters + 5 subs)",
+      "slot_record": {
+        "size": 15,
+        "note": "Processed in 8-byte chunks per iteration (83 c7 08 = add edi, 8)",
+        "fields": [
+          {"offset": 0, "size": 4, "name": "slot_index", "type": "u32"},
+          {"offset": 4, "size": 4, "name": "card_id", "type": "u32"},
+          {"offset": 8, "size": 1, "name": "position", "type": "u8"},
+          {"offset": 9, "size": 1, "name": "formation_slot", "type": "u8"},
+          {"offset": 10, "size": 1, "name": "is_starter", "type": "u8"},
+          {"offset": 11, "size": 4, "name": "stats_ptr", "type": "u32"}
+        ]
+      },
+      "total_slots": 16
+    },
+    "packet_8_1_card_batch": {
+      "opcode": {"main": 8, "sub": 1},
+      "handler": "sub_A80580 (0x00A80580)",
+      "description": "Card library batch send (0xD9 = 217 byte stride)",
+      "stride": 217,
+      "card_data_id_offset": 8,
+      "rb_tree_insert": "sub_A5C5F0 (0x00A5C5F0) - inserts into Card Catalog RB-Tree at [root+0x20]+0x2BC",
+      "deduplication_rule": "CRITICAL: Same (card_id, season) sent twice crashes client at EIP 0x8BD74A (RB-Tree corruption). send_card_batch uses deduplication flag; subsequent (8,1) requests return count=0 (11-byte minimal ACK)",
+      "structure": [
+        {"offset": 0, "size": 1, "name": "count", "type": "u8"},
+        {"offset": 1, "size": "count*217", "name": "cards", "type": "card_record[217]"}
+      ],
+      "card_record": {
+        "size": 217,
+        "key_fields": [
+          {"offset": 0, "size": 4, "name": "card_id", "type": "u32"},
+          {"offset": 4, "size": 4, "name": "season", "type": "u32"},
+          {"offset": 8, "size": 4, "name": "card_data_id", "type": "u32", "critical": true},
+          {"offset": 12, "size": 205, "name": "extended_data", "type": "bytes"}
+        ]
+      }
+    },
+    "packet_100_15_edit_team_pane": {
+      "opcode": {"main": 100, "sub": 15},
+      "handler": "sub_A815C6 (0x00A815C6)",
+      "description": "EditTeamPane activation - formation/tactic/slot assignment",
+      "payload_offsets": {
+        "formation": 9,
+        "tactic": 10,
+        "slot": 11
+      },
+      "code_evidence": "8a 4a 08 (load [edx+8]=formation) -> 88 8e 78 43 00 00 (store at [esi+0x4378]); 8a 52 0a (load [edx+10]=tactic) -> 88 90 69 43 00 00 (store at [eax+0x4369]); 0f b6 43 0f (load [ebx+15]=slot)",
+      "formation_values": {"1": "4-4-2", "2": "4-3-3", "3": "3-5-2", "4": "5-3-2"},
+      "handler_calls": "EditTeamPane object method at 0x00BEB060"
+    },
+    "packet_5_6_quad_pane": {
+      "opcode": {"main": 5, "sub": 6},
+      "handler": "sub_A86C90 (0x00A86C90)",
+      "description": "Quad-pane activator (710-byte packet)",
+      "total_size": 710,
+      "trigger_offset": 709,
+      "trigger_values": {"0": "activate_all_panes", "1": "pane_1", "2": "pane_2", "3": "pane_3"},
+      "code_evidence": "0f b6 81 c5 02 00 00 (load byte at [ecx+0x2C5=709]) -> cmp with 3 -> jmp table at 0xA87124"
+    },
+    "packet_100_4_shop_categories": {
+      "opcode": {"main": 100, "sub": 4},
+      "handler": "sub_A8FC8C (0x00A8FC8C)",
+      "description": "Shop category list request",
+      "note": "Returns error codes (mov edx, 0x2732 etc.) in current implementation; actual category data sending not observed in handlers"
+    },
+    "packet_100_1_shop_catalog": {
+      "opcode": {"main": 100, "sub": 1},
+      "handler": "sub_A8FC72 (0x00A8FC72)",
+      "description": "Shop catalog request (8148 bytes expected)",
+      "expected_size": 8148,
+      "note": "Returns error codes in current implementation; catalog data structure not fully observed"
+    },
+    "packet_100_0_purchase": {
+      "opcode": {"main": 100, "sub": 0},
+      "handler": "sub_A8F96B (0x00A8F96B)",
+      "description": "Shop purchase request",
+      "sub_opcode_dispatcher": "Jump table at 0xA8FCC0 for purchase sub-types"
+    },
+    "packet_27_3_pack_reveal": {
+      "opcode": {"main": 27, "sub": 3},
+      "handler": "sub_A8B0E0 (0x00A8B0E0)",
+      "description": "Shop pack reveal animation (828 bytes with 8-byte stride)",
+      "total_size": 828,
+      "stride": 8,
+      "record_count": 103,
+      "note": "Large handler with multiple sub-sections for different pack types"
+    },
+    "packet_2_0_practice_match": {
+      "opcode": {"main": 2, "sub": 0},
+      "handler": "Not fully located - dispatcher at ~0xA99285",
+      "description": "Practice match request",
+      "note": "Main opcode 2 dispatcher found in Entry port (2270) range; sub-opcode handling needs further analysis"
+    },
+    "packet_107_0_match_setup": {
+      "opcode": {"main": 107, "sub": 0},
+      "handler": "sub_A867C0 (0x00A867C0)",
+      "description": "Match setup relay info (sent via Lobby 2271 -> Battle 20260)",
+      "structure": {
+        "dwords": 8,
+        "offsets": [0xCC, 0xD0, 0xD4, 0xD8, 0xE0, 0xE4, 0xE8, 0xEC],
+        "skip_note": "Last dword at +0xEC from structure base (+0xDC from first copied dword at +0xCC)",
+        "fields": [
+          {"dword": 0, "offset": "0xCC", "name": "match_id"},
+          {"dword": 1, "offset": "0xD0", "name": "relay_ip"},
+          {"dword": 2, "offset": "0xD4", "name": "relay_port"},
+          {"dword": 3, "offset": "0xD8", "name": "session_key_1"},
+          {"dword": 4, "offset": "0xDC", "name": "session_key_2"},
+          {"dword": 5, "offset": "0xE0", "name": "map_id"},
+          {"dword": 6, "offset": "0xE4", "name": "mode_flags"},
+          {"dword": 7, "offset": "0xEC", "name": "checksum"}
+        ]
+      },
+      "code_evidence": "8b 71 0c ... 89 b2 cc 00 00 00 (store at +0xCC), 89 b2 d0 00 00 00 (+0xD0), ..., 89 88 ec 00 00 00 (+0xEC)"
+    },
+    "udp_battle_relay": {
+      "port": 20260,
+      "protocol": "ProudNet P2P UDP",
+      "handshake_magic": "0x5713 (0x13 0x57 little-endian)",
+      "frame_structure": {
+        "header_size": 8,
+        "nested_frame_marker": "0x13",
+        "rc4_flag": "0x25 0x02",
+        "fields": [
+          {"offset": 0, "size": 2, "name": "magic", "value": "0x5713"},
+          {"offset": 2, "size": 2, "name": "length", "type": "u16_le"},
+          {"offset": 4, "size": 1, "name": "frame_type", "type": "u8"},
+          {"offset": 5, "size": 1, "name": "flags", "type": "u8", "values": {"0x02": "RC4_encrypted"}},
+          {"offset": 6, "size": 2, "name": "sequence", "type": "u16_le"}
+        ]
+      },
+      "nested_frames": "0x13 prefix indicates nested reliable frame inside UDP packet",
+      "encryption": "RC4 with session key from (107,0) match setup"
+    },
+    "turkey_super_lig_clubs_2013": {
+      "source": "TeamBook_Server.vlcache + Translation_6_PlayersAndTeams_TR.txt",
+      "clubs": [
+        {"id": 71301, "name": "Fenerbahçe", "code": "FYB"},
+        {"id": 71302, "name": "Galatasaray", "code": "KOJ"},
+        {"id": 71303, "name": "Beşiktaş", "code": "DEG"},
+        {"id": 71304, "name": "Trabzonspor", "code": "NLS"},
+        {"id": 71305, "name": "Bursaspor", "code": "WCR"},
+        {"id": 71306, "name": "Kayserispor", "code": "NHA"},
+        {"id": 71307, "name": "Gaziantepspor", "code": "SFA"},
+        {"id": 71308, "name": "Gençlerbirliği", "code": "WOA"},
+        {"id": 71309, "name": "Kasımpaşa", "code": "STI"},
+        {"id": 71310, "name": "Sivasspor", "code": "AWA"}
+      ],
+      "starter_rosters": "Complete 11+5 player card IDs per club in crates/server/src/starter_rosters.rs"
+    },
+    "critical_implementation_rules": [
+      "FRAME_MAGIC: Every TCP packet MUST start with 0x32 or client silently drops it",
+      "OPCODE_SCRAMBLING: All opcode dwords scrambled with 0xA7F0753B multiplier",
+      "CARD_STRIDE: (8,1) card batch uses 0xD9 (217) byte stride; card_data_id at +8",
+      "RB_TREE_DEDUP: Never send same (card_id, season) twice in (8,1) - causes Access Violation at 0x8BD74A",
+      "EDITTEAMPANE: Payload bytes 9=formation, 10=tactic, 11=slot (verified at 0x00A75750)",
+      "QUAD_PANE: Offset 709 (0x2C5) controls pane activation (0=all)",
+      "MATCH_SETUP: 8 dwords copied to offsets 0xCC,0xD0,0xD4,0xD8,0xE0,0xE4,0xE8,0xEC",
+      "UDP_RELAY: ProudNet 0x5713 magic, 8-byte header, 0x13 nested frames, 0x25 0x02 RC4 flag"
+    ]
+  }
+}
