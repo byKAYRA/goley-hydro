@@ -109,14 +109,14 @@ pub const MATCH_TICK_RATE_HZ: u32 = 30;
 pub const MATCH_TICK_INTERVAL_MS: u64 = 1000 / MATCH_TICK_RATE_HZ as u64; // 33 ms
 
 /// Standard football pitch dimensions (meters)
-pub const PITCH_HALF_LENGTH: f32 = 52.5; // Goal line at x = ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±52.5
-pub const PITCH_HALF_WIDTH: f32 = 34.0;  // Touch line at y = ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±34.0
+pub const PITCH_HALF_LENGTH: f32 = 52.5; // Goal line at x = ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±52.5
+pub const PITCH_HALF_WIDTH: f32 = 34.0;  // Touch line at y = ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±34.0
 
 /// Ball physics constants
 pub const BALL_FRICTION: f32 = 0.98;     // Velocity decay per tick
 pub const BALL_MAX_SPEED: f32 = 30.0;    // Maximum ball speed (m/s equivalent)
 pub const BALL_RADIUS: f32 = 0.11;       // Ball radius for collision
-pub const GOAL_WIDTH_HALF: f32 = 3.66;   // Goal posts at y = ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±3.66
+pub const GOAL_WIDTH_HALF: f32 = 3.66;   // Goal posts at y = ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±3.66
 
 /// Match timing constants (seconds)
 pub const MATCH_HALF_DURATION_SECS: u32 = 45 * 60; // 45 minutes per half
@@ -2616,7 +2616,7 @@ fn simulate_ball_physics(room: &mut BattleRoom) {
         if ball.vy.abs() < MIN_VELOCITY { ball.vy = 0.0; }
         if ball.vz.abs() < MIN_VELOCITY { ball.vz = 0.0; }
 
-        // Wall collisions (touch lines at y = ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±PITCH_HALF_WIDTH)
+        // Wall collisions (touch lines at y = ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±PITCH_HALF_WIDTH)
         if ball.y > PITCH_HALF_WIDTH - BALL_RADIUS {
             ball.y = PITCH_HALF_WIDTH - BALL_RADIUS;
             ball.vy = -ball.vy * 0.5; // Bounce with energy loss
@@ -2625,7 +2625,7 @@ fn simulate_ball_physics(room: &mut BattleRoom) {
             ball.vy = -ball.vy * 0.5;
         }
 
-        // Goal line collisions (x = ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±PITCH_HALF_LENGTH) - but only outside goal posts
+        // Goal line collisions (x = ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±PITCH_HALF_LENGTH) - but only outside goal posts
         // The actual goal detection is handled separately in check_goal_detection
         // Here we just bounce off the goal line area outside the posts
         if ball.x > PITCH_HALF_LENGTH - BALL_RADIUS {
@@ -3550,5 +3550,21 @@ impl UdpSessionTracker {
 
     pub fn is_stale(&self, now_ms: u64, timeout_ms: u64) -> bool {
         now_ms.saturating_sub(self.last_seen_ms) >= timeout_ms
+    }
+}
+#[cfg(test)]
+mod hydro_udp_session_tracker_tests {
+    use super::*;
+
+    #[test]
+    fn udp_session_tracker_detects_staleness_and_accumulates_bytes() {
+        let mut tracker = UdpSessionTracker::new(1000);
+        assert!(!tracker.is_stale(1500, 1000));
+        tracker.record_rx(1800, 64);
+        tracker.record_tx(128);
+        assert_eq!(tracker.rx_bytes, 64);
+        assert_eq!(tracker.tx_bytes, 128);
+        assert!(!tracker.is_stale(2500, 1000));
+        assert!(tracker.is_stale(2800, 1000));
     }
 }
