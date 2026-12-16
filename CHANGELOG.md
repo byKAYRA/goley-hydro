@@ -1,5 +1,13 @@
 ﻿# Changelog
 
+## [0.2.0] - 2026-12-16
+### Added
+- Added 	ry_purchase_pack and PurchaseError in crates/server/src/shop.rs for Gold/JoyPara validation and deduction.
+- Added pply_match_rewards_to_balance in crates/server/src/rewards.rs.
+- Added UdpSessionTracker in crates/server/src/battle.rs for UDP peer heartbeat and staleness detection.
+- Added end-to-end oadmap_flow integration test in crates/server/tests/roadmap_flow.rs.
+- Added docstrings and markdown rendering test in crates/goley-boot/src/report.rs.
+
 ## [0.1.0] - 2026-12-16
 ### Added
 - Unified goley-salgo, Gemini/goley-server, goley-calenton, and D:\goley protocol/evidence assets into goley-hydro.
