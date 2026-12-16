@@ -537,3 +537,17 @@ mod hydro_auth_wire_tests {
         }
     }
 }
+#[cfg(test)]
+mod hydro_auth_frame_tests {
+    use super::*;
+
+    #[test]
+    fn auth_response_frame_starts_with_0x32_magic() {
+        let plain = b"TEST";
+        let wire_len = wire_len_for(plain.len());
+        let frame = build_auth_response_frame(plain, 0, wire_len);
+        assert_eq!(frame[0], 0x32);
+        assert_eq!(frame[3], 0);
+        assert_eq!(frame.len(), 4 + wire_len);
+    }
+}
